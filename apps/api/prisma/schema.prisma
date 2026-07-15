@@ -1,0 +1,744 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleName {
+  SUPER_ADMIN
+  APMC_ADMIN
+  DALAL
+  FARMER
+  BUYER
+  STAFF
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum ProfileStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum BusinessType {
+  HOTEL
+  RESTAURANT
+  RETAIL_SHOP
+  WHOLESALER
+  TRADER
+}
+
+enum ProductStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum ArrivalStatus {
+  PENDING
+  READY_FOR_SALE
+  PARTIALLY_SOLD
+  SOLD
+  CANCELLED
+}
+
+enum SaleRateUnit {
+  KG
+  MANN
+}
+
+enum QualityGrade {
+  GRADE_A
+  GRADE_B
+  GRADE_C
+}
+
+enum PaymentStatus {
+  PENDING
+  PARTIAL
+  PAID
+  FAILED
+  OVERDUE
+}
+
+enum PaymentType {
+  CASH
+  BANK_TRANSFER
+  UPI
+  CHEQUE
+  ADJUSTMENT
+}
+
+enum OrderStatus {
+  DRAFT
+  CREATED
+  ACCEPTED
+  PROCESSING
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum DemandLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum MessageDirection {
+  INBOUND
+  OUTBOUND
+}
+
+enum MessageStatus {
+  RECEIVED
+  SENT
+  DELIVERED
+  READ
+  FAILED
+}
+
+enum NotificationType {
+  ARRIVAL_CREATED
+  SALE_COMPLETED
+  PAYMENT_RECEIVED
+  ORDER_CREATED
+  PRICE_CHANGED
+  LOW_SUPPLY_ALERT
+  MARKET_RATE_UPDATED
+}
+
+enum NotificationChannel {
+  APP
+  WHATSAPP
+  EMAIL
+}
+
+enum WhatsAppAccountStatus {
+  ACTIVE
+  INACTIVE
+  DISCONNECTED
+}
+
+enum WhatsAppTemplateStatus {
+  DRAFT
+  APPROVED
+  REJECTED
+  PAUSED
+}
+
+enum WhatsAppTemplateCategory {
+  MARKETING
+  UTILITY
+  AUTHENTICATION
+  SERVICE
+}
+
+enum BotIntent {
+  MARKET_PRICE_QUERY
+  ACTIVE_LOT_QUERY
+  PAYMENT_QUERY
+  LEDGER_QUERY
+  UNKNOWN
+}
+
+enum MatchingStatus {
+  SUGGESTED
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+enum QualitySize {
+  SMALL
+  MEDIUM
+  LARGE
+  MIXED
+}
+
+enum VoiceIntent {
+  ARRIVAL_CREATE
+  PAYMENT_QUERY
+  PRICE_QUERY
+  SALE_QUERY
+  FARMER_SEARCH
+  ADVANCE_QUERY
+  UNKNOWN
+}
+
+enum VoiceCommandStatus {
+  PARSED
+  CONFIRMED
+  FAILED
+}
+
+enum CommissionType {
+  PERCENTAGE
+  FIXED
+}
+
+model User {
+  id           String          @id @default(cuid())
+  name         String
+  email        String?         @unique
+  mobile       String          @unique
+  password     String
+  role         RoleName
+  status       UserStatus      @default(ACTIVE)
+  refreshToken String?         @db.Text
+  lastLoginAt  DateTime?
+  dalalProfile DalalProfile?
+  farmerProfile FarmerProfile?
+  buyerProfile BuyerProfile?
+  staffDalalId String?
+  staffDalal   DalalProfile?   @relation("DalalStaff", fields: [staffDalalId], references: [id])
+  auditLogs    AuditLog[]
+  notifications Notification[]
+  whatsAppMessages WhatsAppMessage[]
+  voiceCommands VoiceCommand[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  deletedAt    DateTime?
+
+  @@index([role, status])
+  @@map("users")
+}
+
+model DalalProfile {
+  id                   String          @id @default(cuid())
+  userId               String          @unique
+  user                 User            @relation(fields: [userId], references: [id])
+  businessName         String
+  licenseNumber        String          @unique
+  apmcName             String
+  city                 String
+  commissionPercentage Decimal         @db.Decimal(5, 2)
+  status               ProfileStatus   @default(ACTIVE)
+  farmers              FarmerProfile[]
+  buyers               BuyerProfile[]
+  staff                User[]          @relation("DalalStaff")
+  arrivals             DailyArrival[]
+  sales                Sale[]
+  orders               Order[]
+  saleExpenses         SaleExpense[]
+  whatsappAccounts     WhatsAppAccount[]
+  matches              DemandMatch[]
+  intelligenceSnapshots MarketIntelligenceSnapshot[]
+  crateTransactions    CrateTransaction[]
+  farmerAdvances       FarmerAdvance[]
+  commissionRules      CommissionRule[]
+  whatsappMessages     WhatsAppMessage[]
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+  deletedAt            DateTime?
+
+  @@index([apmcName, city])
+  @@map("dalal_profiles")
+}
+
+model FarmerProfile {
+  id            String          @id @default(cuid())
+  userId        String          @unique
+  user          User            @relation(fields: [userId], references: [id])
+  dalalId       String?
+  dalal         DalalProfile?   @relation(fields: [dalalId], references: [id])
+  farmerCode    String          @unique
+  village       String
+  address       String?
+  bankName      String?
+  accountNumber String?
+  upiId         String?
+  totalBusiness Decimal         @default(0) @db.Decimal(14, 2)
+  pendingAmount Decimal         @default(0) @db.Decimal(14, 2)
+  arrivals      DailyArrival[]
+  sales         Sale[]
+  payments      Payment[]
+  qualityAnalyses QualityAnalysis[]
+  crateTransactions CrateTransaction[]
+  advances      FarmerAdvance[]
+  commissionRules CommissionRule[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  deletedAt     DateTime?
+
+  @@index([dalalId, village])
+  @@map("farmer_profiles")
+}
+
+model BuyerProfile {
+  id           String        @id @default(cuid())
+  userId       String        @unique
+  user         User          @relation(fields: [userId], references: [id])
+  dalalId      String?
+  dalal        DalalProfile? @relation(fields: [dalalId], references: [id])
+  businessName String
+  businessType BusinessType
+  GSTNumber    String?
+  address      String?
+  orders       Order[]
+  sales        Sale[]
+  payments     Payment[]
+  crateTransactions CrateTransaction[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  deletedAt    DateTime?
+
+  @@index([businessType])
+  @@map("buyer_profiles")
+}
+
+model Product {
+  id          String          @id @default(cuid())
+  name        String          @unique
+  category    String
+  unit        String          @default("KG")
+  image       String?
+  status      ProductStatus   @default(ACTIVE)
+  arrivals    DailyArrival[]
+  orderItems  OrderItem[]
+  marketRates MarketRate[]
+  qualityAnalyses QualityAnalysis[]
+  intelligenceSnapshots MarketIntelligenceSnapshot[]
+  commissionRules CommissionRule[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  deletedAt   DateTime?
+
+  @@index([category, status])
+  @@map("products")
+}
+
+model DailyArrival {
+  id           String         @id @default(cuid())
+  arrivalNumber String        @unique
+  farmerId     String
+  dalalId      String
+  productId    String
+  farmer       FarmerProfile  @relation(fields: [farmerId], references: [id])
+  dalal        DalalProfile   @relation(fields: [dalalId], references: [id])
+  product      Product        @relation(fields: [productId], references: [id])
+  quantity     Decimal        @db.Decimal(12, 3)
+  unit         String          @default("KG")
+  qualityGrade QualityGrade
+  vehicleNumber String?
+  driverName    String?
+  driverMobile  String?
+  expectedPrice Decimal?       @db.Decimal(12, 2)
+  photoUrl      String?
+  notes         String?       @db.Text
+  arrivalTime  DateTime
+  status       ArrivalStatus  @default(PENDING)
+  // Set only when created via the offline sync engine (apps/web/src/lib/offline-sync-engine.ts)
+  // — lets a replayed/retried batch mutation resolve to the same row instead of duplicating it.
+  clientMutationId String?    @unique
+  sales        Sale[]
+  matches      DemandMatch[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  deletedAt    DateTime?
+
+  @@index([dalalId, arrivalTime])
+  @@index([farmerId, status])
+  @@map("daily_arrivals")
+}
+
+model Sale {
+  id                  String         @id @default(cuid())
+  arrivalId           String
+  buyerId             String
+  farmerId            String
+  dalalId             String
+  arrival             DailyArrival   @relation(fields: [arrivalId], references: [id])
+  buyer               BuyerProfile   @relation(fields: [buyerId], references: [id])
+  farmer              FarmerProfile  @relation(fields: [farmerId], references: [id])
+  dalal               DalalProfile   @relation(fields: [dalalId], references: [id])
+  // Billed quantity in canonical KG — one arrival can have several sales (split sales), so this
+  // is what remaining-quantity tracking is computed from, not arrival.quantity directly.
+  quantity            Decimal        @db.Decimal(12, 3)
+  sellingRate         Decimal        @db.Decimal(12, 2)
+  // Which unit sellingRate is quoted in — dalals commonly quote per mann (20kg), not per kg.
+  rateUnit            SaleRateUnit   @default(KG)
+  // Tara (empty container) deduction: containerCount * tareWeightPerContainerKg is removed from
+  // gross weight before pricing, for bag/crate sales.
+  containerCount           Int       @default(0)
+  tareWeightPerContainerKg Decimal   @default(0) @db.Decimal(8, 3)
+  // Post-tara % deduction for moisture/spoilage loss discovered at buyer re-weighment.
+  wastagePercent      Decimal        @default(0) @db.Decimal(5, 2)
+  totalAmount         Decimal        @db.Decimal(14, 2)
+  commissionAmount    Decimal        @db.Decimal(14, 2)
+  expenseAmount       Decimal        @default(0) @db.Decimal(14, 2)
+  farmerPayableAmount Decimal        @db.Decimal(14, 2)
+  paymentStatus       PaymentStatus  @default(PENDING)
+  // Human-readable bill/receipt number printed on the farmer receipt & buyer invoice, e.g.
+  // "JAM-2026-00042". Scoped per dalal (not globally unique) to mirror how a real dalal's
+  // physical bill book is numbered from 1 independently of every other dalal.
+  billNumber          String
+  // Set only when created via the offline sync engine — lets a replayed/retried batch mutation
+  // resolve to the same row instead of duplicating it.
+  clientMutationId    String?        @unique
+  payments            Payment[]
+  expenses            SaleExpense[]
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+  deletedAt           DateTime?
+
+  @@unique([dalalId, billNumber])
+  @@index([dalalId, createdAt])
+  @@index([farmerId, paymentStatus])
+  @@index([arrivalId])
+  @@map("sales")
+}
+
+model SaleExpense {
+  id        String       @id @default(cuid())
+  saleId    String
+  dalalId   String
+  sale      Sale         @relation(fields: [saleId], references: [id])
+  dalal     DalalProfile @relation(fields: [dalalId], references: [id])
+  label     String
+  amount    Decimal      @db.Decimal(14, 2)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@index([dalalId, saleId])
+  @@map("sale_expenses")
+}
+
+model Payment {
+  id             String        @id @default(cuid())
+  saleId         String
+  farmerId       String?
+  buyerId        String?
+  sale           Sale          @relation(fields: [saleId], references: [id])
+  farmer         FarmerProfile? @relation(fields: [farmerId], references: [id])
+  buyer          BuyerProfile?  @relation(fields: [buyerId], references: [id])
+  amount         Decimal       @db.Decimal(14, 2)
+  paymentType    PaymentType
+  status         PaymentStatus @default(PENDING)
+  paidAt         DateTime?
+  idempotencyKey String?       @unique
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  deletedAt      DateTime?
+
+  @@index([saleId, status])
+  @@map("payments")
+}
+
+enum CrateDirection {
+  ISSUED_TO_FARMER
+  RETURNED_BY_FARMER
+  ISSUED_TO_BUYER
+  RETURNED_BY_BUYER
+}
+
+model CrateTransaction {
+  id        String         @id @default(cuid())
+  dalalId   String
+  farmerId  String?
+  buyerId   String?
+  dalal     DalalProfile   @relation(fields: [dalalId], references: [id])
+  farmer    FarmerProfile? @relation(fields: [farmerId], references: [id])
+  buyer     BuyerProfile?  @relation(fields: [buyerId], references: [id])
+  direction CrateDirection
+  quantity  Int
+  note      String?
+  createdAt DateTime       @default(now())
+  deletedAt DateTime?
+
+  @@index([dalalId, farmerId])
+  @@index([dalalId, buyerId])
+  @@map("crate_transactions")
+}
+
+model FarmerAdvance {
+  id          String        @id @default(cuid())
+  farmerId    String
+  dalalId     String
+  farmer      FarmerProfile @relation(fields: [farmerId], references: [id])
+  dalal       DalalProfile  @relation(fields: [dalalId], references: [id])
+  amount      Decimal       @db.Decimal(14, 2)
+  note        String?
+  // Annual interest rate applied against the outstanding principal from `createdAt` (issue date)
+  // to the settlement date. Default 0 preserves today's interest-free behavior for existing rows.
+  interestRatePa Decimal    @default(0) @db.Decimal(5, 2)
+  interestType   AdvanceInterestType @default(FLAT)
+  settledAt   DateTime?
+  // Set only when created via the offline sync engine — lets a replayed/retried batch mutation
+  // resolve to the same row instead of duplicating it.
+  clientMutationId String?  @unique
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  @@index([farmerId, settledAt])
+  @@index([dalalId, farmerId])
+  @@map("farmer_advances")
+}
+
+enum AdvanceInterestType {
+  FLAT
+  COMPOUND_DAILY
+  COMPOUND_MONTHLY
+}
+
+model CommissionRule {
+  id             String          @id @default(cuid())
+  dalalId        String
+  dalal          DalalProfile    @relation(fields: [dalalId], references: [id])
+  farmerId       String?
+  farmer         FarmerProfile?  @relation(fields: [farmerId], references: [id])
+  productId      String?
+  product        Product?        @relation(fields: [productId], references: [id])
+  commissionType CommissionType  @default(PERCENTAGE)
+  percentage     Decimal?        @db.Decimal(5, 2)
+  fixedAmount    Decimal?        @db.Decimal(12, 2)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  deletedAt      DateTime?
+
+  @@index([dalalId, farmerId, productId])
+  @@map("commission_rules")
+}
+
+model Order {
+  id          String       @id @default(cuid())
+  buyerId     String
+  dalalId      String?
+  buyer       BuyerProfile @relation(fields: [buyerId], references: [id])
+  dalal       DalalProfile? @relation(fields: [dalalId], references: [id])
+  status      OrderStatus  @default(CREATED)
+  totalAmount Decimal      @default(0) @db.Decimal(14, 2)
+  deliverySlot String?
+  deliveryAddress String?
+  paymentStatus PaymentStatus @default(PENDING)
+  items       OrderItem[]
+  matches     DemandMatch[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  deletedAt   DateTime?
+
+  @@index([buyerId, status])
+  @@map("orders")
+}
+
+model OrderItem {
+  id           String   @id @default(cuid())
+  orderId      String
+  productId    String
+  order        Order    @relation(fields: [orderId], references: [id])
+  product      Product  @relation(fields: [productId], references: [id])
+  matches      DemandMatch[]
+  quantity     Decimal  @db.Decimal(12, 3)
+  expectedRate Decimal  @db.Decimal(12, 2)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("order_items")
+}
+
+model MarketRate {
+  id              String      @id @default(cuid())
+  productId       String
+  product         Product     @relation(fields: [productId], references: [id])
+  date            DateTime
+  minPrice        Decimal     @db.Decimal(12, 2)
+  maxPrice        Decimal     @db.Decimal(12, 2)
+  averagePrice    Decimal     @db.Decimal(12, 2)
+  arrivalQuantity Decimal     @db.Decimal(12, 3)
+  demandLevel     DemandLevel
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  deletedAt       DateTime?
+
+  @@unique([productId, date])
+  @@index([date, demandLevel])
+  @@map("market_rates")
+}
+
+model DemandMatch {
+  id              String        @id @default(cuid())
+  orderId         String
+  orderItemId     String
+  dalalId         String
+  arrivalId       String?
+  order           Order         @relation(fields: [orderId], references: [id])
+  orderItem       OrderItem     @relation(fields: [orderItemId], references: [id])
+  dalal           DalalProfile  @relation(fields: [dalalId], references: [id])
+  arrival         DailyArrival? @relation(fields: [arrivalId], references: [id])
+  availableQuantity Decimal     @db.Decimal(12, 3)
+  suggestedRate   Decimal       @db.Decimal(12, 2)
+  matchScore      Decimal       @db.Decimal(5, 2)
+  status          MatchingStatus @default(SUGGESTED)
+  reasons         Json?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([orderId, matchScore])
+  @@index([dalalId, status])
+  @@map("demand_matches")
+}
+
+model WhatsAppAccount {
+  id                String                @id @default(cuid())
+  dalalId           String
+  dalal             DalalProfile           @relation(fields: [dalalId], references: [id])
+  phoneNumberId     String
+  businessAccountId String
+  accessToken       String                @db.Text
+  status            WhatsAppAccountStatus @default(ACTIVE)
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+  deletedAt         DateTime?
+
+  @@unique([dalalId, phoneNumberId])
+  @@map("whatsapp_accounts")
+}
+
+model WhatsAppTemplate {
+  id        String                   @id @default(cuid())
+  name      String
+  category  WhatsAppTemplateCategory
+  language  String                   @default("gu")
+  body      String                   @db.Text
+  status    WhatsAppTemplateStatus   @default(DRAFT)
+  createdAt DateTime                 @default(now())
+  updatedAt DateTime                 @updatedAt
+  deletedAt DateTime?
+
+  @@unique([name, language])
+  @@map("whatsapp_templates")
+}
+
+model WhatsAppMessage {
+  id        String           @id @default(cuid())
+  userId    String?
+  user      User?            @relation(fields: [userId], references: [id])
+  dalalId   String?
+  dalal     DalalProfile?    @relation(fields: [dalalId], references: [id])
+  sender    String
+  receiver  String
+  mobile    String
+  message   String           @db.Text
+  direction MessageDirection
+  status    MessageStatus    @default(RECEIVED)
+  providerMessageId String?
+  intent    BotIntent?
+  metadata  Json?
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  deletedAt DateTime?
+
+  @@index([mobile, createdAt])
+  @@index([providerMessageId])
+  @@index([dalalId, mobile, createdAt])
+  @@map("whatsapp_messages")
+}
+
+model MarketIntelligenceSnapshot {
+  id              String      @id @default(cuid())
+  dalalId         String?
+  dalal           DalalProfile? @relation(fields: [dalalId], references: [id])
+  productId       String
+  product         Product     @relation(fields: [productId], references: [id])
+  date            DateTime
+  averagePrice    Decimal     @db.Decimal(12, 2)
+  demandTrend     DemandLevel
+  supplyTrend     DemandLevel
+  arrivalQuantity Decimal     @db.Decimal(12, 3)
+  orderQuantity   Decimal     @db.Decimal(12, 3)
+  salesQuantity   Decimal     @db.Decimal(12, 3)
+  predictedDemand DemandLevel?
+  expectedPriceChange Decimal? @db.Decimal(6, 2)
+  signals         Json?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@unique([productId, date, dalalId])
+  @@index([date, demandTrend])
+  @@map("market_intelligence_snapshots")
+}
+
+model QualityAnalysis {
+  id                  String      @id @default(cuid())
+  productId           String
+  product             Product     @relation(fields: [productId], references: [id])
+  farmerId            String?
+  farmer              FarmerProfile? @relation(fields: [farmerId], references: [id])
+  imageUpload         String
+  analysisResult      Json
+  qualityGrade        QualityGrade
+  size                QualitySize
+  damagePercentage    Decimal     @db.Decimal(5, 2)
+  expectedMinPrice    Decimal     @db.Decimal(12, 2)
+  expectedMaxPrice    Decimal     @db.Decimal(12, 2)
+  confidenceScore     Decimal     @db.Decimal(5, 2)
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+  deletedAt           DateTime?
+
+  @@index([productId, qualityGrade])
+  @@map("quality_analyses")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  entity    String
+  entityId  String?
+  action    String
+  oldValue  Json?
+  newValue  Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([userId, createdAt])
+  @@map("audit_logs")
+}
+
+model Notification {
+  id        String              @id @default(cuid())
+  userId    String?
+  user      User?               @relation(fields: [userId], references: [id])
+  type      NotificationType
+  channel   NotificationChannel
+  title     String
+  message   String
+  status    MessageStatus       @default(RECEIVED)
+  metadata  Json?
+  sentAt    DateTime?
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+  deletedAt DateTime?
+
+  @@index([type, channel, status])
+  @@map("notifications")
+}
+
+model VoiceCommand {
+  id             String             @id @default(cuid())
+  userId         String?
+  user           User?              @relation(fields: [userId], references: [id])
+  audioUrl       String?
+  rawText        String             @db.Text
+  detectedIntent VoiceIntent
+  parsedData     Json
+  status         VoiceCommandStatus @default(PARSED)
+  // Set only when created via the offline sync engine — lets a replayed/retried batch mutation
+  // resolve to the same row instead of duplicating it.
+  clientMutationId String?          @unique
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  deletedAt      DateTime?
+
+  @@index([userId, detectedIntent, status])
+  @@map("voice_commands")
+}

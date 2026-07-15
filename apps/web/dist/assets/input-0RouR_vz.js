@@ -1,0 +1,1 @@
+import{j as t}from"./vendor-query-gJ_SVfzw.js";import{h as o}from"./index-CoToV-GS.js";function i({className:e,...r}){return t.jsx("input",{className:o("h-10 w-full rounded-lg border border-line bg-white px-3 text-sm text-ink outline-none placeholder:text-slate-400 focus:border-leaf focus:ring-2 focus:ring-leaf/15",e),...r})}export{i as I};

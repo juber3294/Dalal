@@ -1,0 +1,7383 @@
+# Digital APMC Platform
+
+A production-oriented SaaS foundation for digitizing Indian APMC mandi workflows across dalals, farmers, buyers, WhatsApp automation, market rates, billing, and payments.
+
+## Apps
+
+- `apps/api`: Node.js, Express, TypeScript, Prisma, MySQL API with clean architecture.
+- `apps/web`: React, TypeScript, Tailwind CSS dashboard experience.
+- `docs/architecture.md`: product architecture, domain model, and rollout notes.
+
+## Quick Start
+
+```bash
+npm install
+cp apps/api/.env.example apps/api/.env
+npm run prisma:generate --workspace apps/api
+npm run dev
+```
+
+Set `DATABASE_URL`, `JWT_ACCESS_SECRET`, and `JWT_REFRESH_SECRET` before running migrations.
+
+## Core Modules
+
+- Dalal SaaS: farmers, arrivals, auctions, sales, expenses, payments.
+- Buyer network: hotel, restaurant, retail, and wholesale requirements.
+- Market rates: daily product price, demand, and arrival intelligence.
+- WhatsApp assistant: webhook-ready message storage and intent handling.
+- AI-ready tables: quality assessment and demand prediction data points.
+
+
+PHASE 1
+You are a Senior Software Architect, Product Designer, and Full Stack Engineer with 15+ years of experience building SaaS platforms, marketplaces, ERP systems, and high-scale agricultural technology products.
+
+I want to build a production-ready Digital APMC Platform.
+
+The goal is not just a CRUD application. Build a real-world SaaS platform that digitizes the current Indian APMC mandi ecosystem.
+
+Think deeply about farmers, dalals (commission agents), traders, hotels, restaurants, and wholesale buyers.
+
+====================================
+PRODUCT VISION
+====================================
+
+Build a complete Digital APMC ecosystem:
+
+                    Digital APMC Platform
+
+ Farmer Portal
+       |
+       |
+       v
+ Dalal Management SaaS  <-----> WhatsApp AI Assistant
+       |
+       |
+       v
+ Hotel / Retail Buyer Network
+
+
+The system should help:
+
+1. Dalals manage farmers, arrivals, auctions, sales, payments
+2. Farmers track their products, sales, payments, market prices
+3. Hotels/restaurants place daily vegetable requirements
+4. WhatsApp AI assistant reduce phone calls
+5. Future AI modules support crop quality checking and price prediction
+
+
+====================================
+TECH STACK
+====================================
+
+Frontend:
+
+- React.js
+- TypeScript
+- Tailwind CSS
+- Shadcn UI
+- React Query
+- React Hook Form
+- Zod validation
+- Zustand for state management
+
+Backend:
+
+- Node.js
+- Express.js
+- TypeScript
+- Prisma ORM
+- MySQL Database
+
+Authentication:
+
+JWT Authentication
+Role Based Access Control
+
+Roles:
+
+SUPER_ADMIN
+APMC_ADMIN
+DALAL
+FARMER
+BUYER
+STAFF
+
+
+Architecture:
+
+Use clean architecture:
+
+controllers
+services
+repositories
+validators
+middlewares
+utils
+
+Follow:
+
+SOLID principles
+DRY code
+Reusable components
+Proper error handling
+API versioning
+
+
+====================================
+MAIN MODULE 1:
+DALAL MANAGEMENT SAAS
+====================================
+
+This is the core system.
+
+Build complete dalal dashboard.
+
+Features:
+
+
+Farmer Management:
+
+Fields:
+
+Farmer Name
+Mobile Number
+Village
+Address
+Bank Details
+Total Business
+Pending Payments
+
+
+Show farmer profile:
+
+Example:
+
+Ahmedbhai
+
+Village:
+Dhrol
+
+History:
+
+Last 20 Sales
+
+Pending Payment:
+
+₹25,000
+
+
+====================================
+
+Daily Product Arrival Management
+
+
+Dalal enters:
+
+Farmer
+
+Product:
+Example:
+Onion
+Tomato
+Potato
+Chilli
+
+
+Weight:
+
+Example:
+
+1000 KG
+
+
+Quality:
+
+Grade A
+Grade B
+Grade C
+
+
+Arrival Time:
+
+8:30 AM
+
+
+Status:
+
+ARRIVED
+IN_AUCTION
+SOLD
+
+
+====================================
+
+Auction / Sales Module
+
+Create auction system.
+
+
+Example:
+
+
+Farmer:
+
+Ahmedbhai
+
+
+Product:
+
+Onion
+
+
+Weight:
+
+1000 KG
+
+
+Buyer:
+
+XYZ Traders
+
+
+Selling Rate:
+
+₹18/KG
+
+
+Total:
+
+₹18,000
+
+
+Commission:
+
+5%
+
+
+Expenses:
+
+Labour
+Transport
+Other Charges
+
+
+Final Farmer Payment:
+
+₹17,100
+
+
+System should automatically calculate.
+
+
+====================================
+
+Billing Module
+
+
+Generate:
+
+Farmer Receipt
+
+Buyer Invoice
+
+Payment Receipt
+
+
+PDF generation required.
+
+
+====================================
+
+Payment Module
+
+
+Track:
+
+Paid
+
+Pending
+
+Partial Payment
+
+
+Send reminders.
+
+
+====================================
+MODULE 2:
+WHATSAPP AI APMC ASSISTANT
+====================================
+
+
+Integrate WhatsApp Business API.
+
+Farmers should communicate using WhatsApp.
+
+
+Examples:
+
+
+Farmer:
+
+"Aaje marcha no bhav?"
+
+
+Bot Response:
+
+
+Jamnagar APMC
+
+Green Chilli
+
+Lowest:
+₹30/kg
+
+Highest:
+₹42/kg
+
+Market Demand:
+HIGH
+
+Today's Arrival:
+500 Bags
+
+
+====================================
+
+
+Farmer asks:
+
+"Maro maal vechayo?"
+
+
+Bot:
+
+
+Ahmedbhai
+
+Tomato
+
+Quantity:
+50 Crates
+
+
+Sold Rate:
+
+₹750/crate
+
+
+Payment Status:
+
+Tomorrow
+
+
+====================================
+
+
+WhatsApp Features:
+
+
+Daily market rate broadcast
+
+Payment reminder
+
+Sale notification
+
+Order notification
+
+Invoice sending
+
+
+Store all WhatsApp messages.
+
+
+====================================
+MODULE 3:
+HOTEL / BUYER NETWORK
+====================================
+
+
+Create buyer marketplace.
+
+
+Buyer types:
+
+
+Hotel
+
+Restaurant
+
+Retail Shop
+
+Wholesaler
+
+
+Buyer can create requirement:
+
+
+Example:
+
+
+Need:
+
+Potato:
+100 KG
+
+Onion:
+50 KG
+
+Tomato:
+40 KG
+
+
+Delivery:
+
+Every Morning 7 AM
+
+
+Flow:
+
+
+Buyer Order
+
+↓
+
+Dalal receives demand
+
+↓
+
+APMC Purchase
+
+↓
+
+Delivery
+
+↓
+
+Payment
+
+
+====================================
+MODULE 4:
+MARKET RATE SYSTEM
+====================================
+
+
+Maintain daily APMC prices.
+
+
+Fields:
+
+Product
+
+Minimum Price
+
+Maximum Price
+
+Average Price
+
+Demand Level
+
+Arrival Quantity
+
+Date
+
+
+Use this data later for AI prediction.
+
+
+====================================
+FUTURE AI MODULES
+====================================
+
+
+Design database and architecture keeping AI ready.
+
+
+AI Quality Detection:
+
+Farmer uploads product image.
+
+
+Example:
+
+Onion Image
+
+
+AI Response:
+
+Quality:
+Grade A
+
+
+Size:
+Medium
+
+
+Expected Market Price:
+
+₹18-20/kg
+
+
+====================================
+
+
+AI Demand Prediction:
+
+
+Example:
+
+
+Tomorrow Tomato:
+
+Demand:
+
+HIGH
+
+
+Expected Price Increase:
+
++10%
+
+
+====================================
+DATABASE DESIGN
+====================================
+
+
+Create professional Prisma schema.
+
+
+Required tables:
+
+
+users
+
+roles
+
+permissions
+
+
+farmers
+
+dalals
+
+buyers
+
+
+products
+
+categories
+
+
+daily_arrivals
+
+
+auctions
+
+
+sales
+
+
+payments
+
+
+commissions
+
+
+expenses
+
+
+market_rates
+
+
+orders
+
+
+order_items
+
+
+deliveries
+
+
+whatsapp_messages
+
+
+notifications
+
+
+audit_logs
+
+
+
+Use:
+
+created_at
+
+updated_at
+
+deleted_at
+
+
+where needed.
+
+
+====================================
+ADMIN DASHBOARD
+====================================
+
+
+Create modern SaaS dashboard.
+
+
+Dashboard Cards:
+
+
+Today's Arrival
+
+Today's Sales
+
+Pending Payments
+
+Active Farmers
+
+Active Buyers
+
+Revenue
+
+Commission Earned
+
+
+Charts:
+
+Sales Graph
+
+Product Demand
+
+Market Trends
+
+
+====================================
+UI DESIGN REQUIREMENT
+====================================
+
+
+Create premium modern UI.
+
+Inspiration:
+
+Apple simplicity
+
+Stripe dashboard
+
+Modern SaaS products
+
+
+Design:
+
+Clean
+
+Mobile responsive
+
+Gujarati farmer friendly
+
+Large buttons
+
+Simple navigation
+
+Fast loading
+
+
+Support:
+
+English
+
+Gujarati
+
+
+====================================
+SECURITY
+====================================
+
+
+Implement:
+
+
+JWT auth
+
+Refresh token
+
+Password hashing
+
+Input validation
+
+Rate limiting
+
+CORS security
+
+SQL injection protection
+
+Audit logs
+
+
+====================================
+IMPORTANT
+====================================
+
+
+Do not create demo level code.
+
+Build like a real funded startup product.
+
+Before coding:
+
+1. Analyze requirements
+2. Create architecture
+3. Create database design
+4. Create folder structure
+5. Then implement step by step
+
+
+Write clean production-ready code that a senior engineer would approve.
+
+
+PHASE 2
+
+You are a Senior Backend Architect and Full Stack SaaS Engineer.
+
+The Digital APMC Platform project skeleton is completed.
+
+Now implement PHASE 2:
+Production-ready SaaS foundation.
+
+Do not build random CRUD screens.
+Build a strong foundation that supports future Farmer App, Dalal SaaS, WhatsApp Bot, Buyer Marketplace and AI modules.
+
+
+========================================
+1. DATABASE IMPLEMENTATION
+========================================
+
+Create complete Prisma schema.
+
+Implement these core models first:
+
+User
+
+fields:
+
+id
+name
+email
+mobile
+password
+role
+status
+lastLoginAt
+createdAt
+updatedAt
+
+
+Roles:
+
+SUPER_ADMIN
+APMC_ADMIN
+DALAL
+FARMER
+BUYER
+STAFF
+
+
+========================================
+
+Dalal Profile
+
+fields:
+
+userId
+
+businessName
+
+licenseNumber
+
+apmcName
+
+city
+
+commissionPercentage
+
+
+========================================
+
+Farmer Profile
+
+fields:
+
+userId
+
+farmerCode
+
+village
+
+address
+
+bankName
+
+accountNumber
+
+upiId
+
+
+========================================
+
+Buyer Profile
+
+fields:
+
+userId
+
+businessName
+
+businessType
+
+GSTNumber
+
+address
+
+
+========================================
+
+Products
+
+fields:
+
+name
+
+category
+
+unit
+
+image
+
+status
+
+
+Examples:
+
+Onion
+
+Tomato
+
+Potato
+
+Green Chilli
+
+
+========================================
+
+Daily Arrivals
+
+fields:
+
+farmerId
+
+dalalId
+
+productId
+
+quantity
+
+unit
+
+qualityGrade
+
+arrivalTime
+
+status
+
+
+Status:
+
+ARRIVED
+
+IN_AUCTION
+
+SOLD
+
+
+========================================
+
+Sales
+
+fields:
+
+arrivalId
+
+buyerId
+
+sellingRate
+
+totalAmount
+
+commissionAmount
+
+expenseAmount
+
+farmerPayableAmount
+
+paymentStatus
+
+
+========================================
+
+Payments
+
+fields:
+
+saleId
+
+amount
+
+paymentType
+
+status
+
+paidAt
+
+
+========================================
+
+Orders
+
+for hotel/buyer network
+
+
+Order:
+
+buyerId
+
+status
+
+totalAmount
+
+
+OrderItems:
+
+productId
+
+quantity
+
+expectedRate
+
+
+========================================
+
+Market Rates
+
+fields:
+
+productId
+
+date
+
+minPrice
+
+maxPrice
+
+averagePrice
+
+arrivalQuantity
+
+demandLevel
+
+
+========================================
+
+WhatsApp Messages
+
+fields:
+
+userId
+
+mobile
+
+message
+
+direction
+
+status
+
+
+========================================
+
+
+Add:
+
+createdAt
+
+updatedAt
+
+deletedAt
+
+where required.
+
+
+Create:
+
+migration
+
+seed data
+
+
+========================================
+2. AUTHENTICATION SYSTEM
+========================================
+
+
+Implement:
+
+
+Register API
+
+Login API
+
+Logout API
+
+Refresh Token API
+
+Forgot Password structure
+
+
+Security:
+
+bcrypt password hashing
+
+JWT access token
+
+JWT refresh token
+
+Middleware authentication
+
+
+========================================
+3. ROLE BASED ACCESS CONTROL
+========================================
+
+
+Create middleware:
+
+
+SUPER_ADMIN
+
+can access everything
+
+
+DALAL:
+
+manage own:
+
+farmers
+
+arrivals
+
+sales
+
+payments
+
+
+FARMER:
+
+view only own:
+
+sales
+
+payments
+
+market rates
+
+
+BUYER:
+
+manage:
+
+orders
+
+
+========================================
+4. API STRUCTURE
+========================================
+
+
+Create professional structure:
+
+
+src
+
+/controllers
+
+/services
+
+/repositories
+
+/routes
+
+/middlewares
+
+/validators
+
+/utils
+
+/config
+
+
+Use:
+
+Service layer
+
+Repository pattern
+
+DTO pattern
+
+
+========================================
+5. GLOBAL FEATURES
+========================================
+
+
+Implement:
+
+Global error handler
+
+Response formatter
+
+
+Example success:
+
+{
+ success:true,
+ message:"",
+ data:{}
+}
+
+
+Example error:
+
+{
+ success:false,
+ message:"",
+ errors:[]
+}
+
+
+Add:
+
+Request validation
+
+Pagination helper
+
+Search helper
+
+Sorting helper
+
+
+========================================
+6. AUDIT LOG SYSTEM
+========================================
+
+
+Create audit table.
+
+
+Track:
+
+who changed
+
+what changed
+
+old value
+
+new value
+
+date
+
+
+Important for financial system.
+
+
+========================================
+7. NOTIFICATION BASE
+========================================
+
+
+Create notification system structure.
+
+
+Types:
+
+SALE_COMPLETED
+
+PAYMENT_RECEIVED
+
+ORDER_CREATED
+
+MARKET_RATE_UPDATED
+
+
+Channels:
+
+APP
+
+WHATSAPP
+
+EMAIL
+
+
+========================================
+8. FRONTEND FOUNDATION
+========================================
+
+
+Create:
+
+
+Authentication pages:
+
+Login
+
+Register
+
+
+Main Layout:
+
+Sidebar
+
+Header
+
+User Profile
+
+
+Dashboard Layout
+
+
+Role based menu.
+
+
+Create reusable:
+
+
+Button
+
+Table
+
+Modal
+
+Form
+
+Card
+
+Search
+
+Filter
+
+
+========================================
+9. ADMIN DASHBOARD
+========================================
+
+
+Create first dashboard APIs.
+
+
+Show:
+
+
+Total Farmers
+
+Total Dalals
+
+Total Buyers
+
+Today's Arrival
+
+Today's Sales
+
+Pending Payments
+
+
+========================================
+RULES
+========================================
+
+
+Write production quality code.
+
+No temporary solutions.
+
+No fake frontend data.
+
+Use API integration.
+
+Use TypeScript everywhere.
+
+Handle loading states.
+
+Handle errors.
+
+Make mobile responsive.
+
+Think like this will run for 10,000 farmers.
+
+PHASE 3
+
+You are a Senior Product Engineer and SaaS Architect.
+
+Digital APMC Platform Phase 1 (Architecture) and Phase 2 (Foundation, Auth, Database, RBAC) are completed.
+
+Now implement PHASE 3:
+
+"Complete Dalal Business Workflow Engine"
+
+This is the most important module.
+
+Think like you are replacing the traditional APMC diary/register system with a digital SaaS platform.
+
+Focus on real Indian APMC mandi workflow.
+
+
+=================================================
+BUSINESS FLOW
+=================================================
+
+
+Farmer brings product to APMC
+
+↓
+
+Dalal creates arrival entry
+
+↓
+
+Quality and weight verification
+
+↓
+
+Auction / buyer negotiation
+
+↓
+
+Sale completed
+
+↓
+
+Commission + expenses calculation
+
+↓
+
+Farmer settlement
+
+↓
+
+Receipt generated
+
+↓
+
+WhatsApp notification sent
+
+
+
+=================================================
+MODULE 1:
+FARMER MANAGEMENT ADVANCED
+=================================================
+
+
+Enhance farmer module.
+
+
+Features:
+
+
+Farmer List:
+
+Search
+
+Filter by village
+
+Total business
+
+Pending payment
+
+Last transaction date
+
+
+Farmer Profile Dashboard:
+
+
+Show:
+
+Farmer Details
+
+Total Arrivals
+
+Total Sales
+
+Total Pending Amount
+
+Payment History
+
+Product History
+
+
+Timeline:
+
+Example:
+
+
+06 July
+
+Onion
+
+1000 KG
+
+Sold ₹18/KG
+
+Payment Completed
+
+
+=================================================
+MODULE 2:
+PRODUCT ARRIVAL MANAGEMENT
+=================================================
+
+
+Create complete arrival workflow.
+
+
+Dalal Entry Form:
+
+
+Select Farmer
+
+Select Product
+
+
+Quantity:
+
+Example:
+
+1000 KG
+
+
+Unit:
+
+KG
+
+Bag
+
+Crate
+
+Mann
+
+
+Quality:
+
+Grade A
+
+Grade B
+
+Grade C
+
+
+Vehicle Number
+
+Driver Details
+
+
+Notes
+
+
+Arrival Status:
+
+
+PENDING
+
+READY_FOR_SALE
+
+SOLD
+
+CANCELLED
+
+
+
+Create:
+
+Arrival Number
+
+
+Example:
+
+ARR-2026-00001
+
+
+
+=================================================
+MODULE 3:
+LIVE AUCTION / SALE SYSTEM
+=================================================
+
+
+Create sale workflow.
+
+
+From arrival create sale.
+
+
+Sale Fields:
+
+
+Buyer
+
+Product
+
+Quantity
+
+
+Rate:
+
+₹ / KG
+
+
+Auto calculate:
+
+Gross Amount
+
+
+Example:
+
+
+1000 KG x ₹20
+
+=
+₹20,000
+
+
+
+Commission calculation:
+
+
+Example:
+
+
+Commission:
+
+5%
+
+
+Amount:
+
+₹1000
+
+
+
+Expenses:
+
+
+Labour
+
+Transport
+
+Market Fee
+
+Other Charges
+
+
+
+Farmer Settlement:
+
+
+Gross Amount
+
+-
+
+Commission
+
+-
+
+Expenses
+
+
+=
+
+Final Payable
+
+
+
+Example:
+
+
+Gross Sale:
+
+₹20,000
+
+
+Commission:
+
+₹1000
+
+
+Expenses:
+
+₹500
+
+
+Farmer Gets:
+
+₹18,500
+
+
+
+=================================================
+MODULE 4:
+BUYER MANAGEMENT
+=================================================
+
+
+Create buyer CRM.
+
+
+Buyer Types:
+
+
+Wholesaler
+
+Hotel
+
+Restaurant
+
+Retailer
+
+
+Fields:
+
+
+Business Name
+
+Owner Name
+
+Mobile
+
+Address
+
+GST
+
+
+Show:
+
+
+Purchase History
+
+Pending Payments
+
+Orders
+
+
+
+=================================================
+MODULE 5:
+PAYMENT SETTLEMENT SYSTEM
+=================================================
+
+
+Build financial module carefully.
+
+
+Farmer Payments:
+
+
+Pending
+
+Partial
+
+Completed
+
+
+Payment Methods:
+
+
+Cash
+
+UPI
+
+Bank Transfer
+
+
+Maintain ledger.
+
+
+Example:
+
+
+Ahmedbhai Ledger:
+
+
+Credit:
+
+₹18,500
+
+
+Paid:
+
+₹10,000
+
+
+Balance:
+
+₹8,500
+
+
+
+Buyer Ledger:
+
+
+Purchase:
+
+₹20,000
+
+
+Paid:
+
+₹15000
+
+
+Due:
+
+₹5000
+
+
+
+=================================================
+MODULE 6:
+INVOICE & RECEIPT SYSTEM
+=================================================
+
+
+Generate PDF.
+
+
+Farmer Receipt:
+
+
+APMC Name
+
+Dalal Name
+
+Farmer Name
+
+Product
+
+Weight
+
+Rate
+
+Commission
+
+Expenses
+
+Final Amount
+
+
+Buyer Invoice:
+
+
+Products
+
+Quantity
+
+Rate
+
+Total
+
+Payment Status
+
+
+
+Add:
+
+PDF download
+
+Print option
+
+
+
+=================================================
+MODULE 7:
+WHATSAPP NOTIFICATION EVENTS
+=================================================
+
+
+Prepare WhatsApp event system.
+
+
+Do not integrate API yet.
+
+Create event architecture.
+
+
+Events:
+
+
+ARRIVAL_CREATED
+
+
+SALE_COMPLETED
+
+
+PAYMENT_RECEIVED
+
+
+
+Example message:
+
+
+SALE_COMPLETED:
+
+
+Hello Ahmedbhai,
+
+Your Onion sale completed.
+
+Quantity:
+1000 KG
+
+Rate:
+₹20/KG
+
+Final Amount:
+₹18,500
+
+
+
+=================================================
+MODULE 8:
+DALAL DASHBOARD
+=================================================
+
+
+Create professional dashboard.
+
+
+Cards:
+
+
+Today's Arrival
+
+
+Today's Sales
+
+
+Commission Earned
+
+
+Pending Farmer Payments
+
+
+Pending Buyer Payments
+
+
+
+Charts:
+
+
+Daily Sales
+
+
+Top Products
+
+
+Top Farmers
+
+
+Top Buyers
+
+
+
+=================================================
+MODULE 9:
+SEARCH AND REPORTS
+=================================================
+
+
+Create reporting engine.
+
+
+Reports:
+
+
+Daily Sales Report
+
+
+Farmer Wise Report
+
+
+Buyer Wise Report
+
+
+Product Wise Report
+
+
+Payment Pending Report
+
+
+Commission Report
+
+
+
+Filters:
+
+
+Date Range
+
+Product
+
+Farmer
+
+Buyer
+
+
+
+Export:
+
+CSV
+
+PDF
+
+
+
+=================================================
+FRONTEND EXPERIENCE
+=================================================
+
+
+Make UI simple because users are non technical.
+
+
+Design for Gujarati APMC users.
+
+
+Rules:
+
+
+Large buttons
+
+Simple forms
+
+Less typing
+
+Mobile first
+
+
+Use:
+
+React
+
+Tailwind
+
+Shadcn components
+
+
+
+Example Navigation:
+
+
+Dashboard
+
+Farmers
+
+Arrivals
+
+Sales
+
+Payments
+
+Buyers
+
+Reports
+
+Settings
+
+
+
+=================================================
+SECURITY RULES
+=================================================
+
+
+Every dalal only sees own data.
+
+
+Never expose other dalal farmers.
+
+
+Apply tenant isolation.
+
+
+
+=================================================
+QUALITY REQUIREMENTS
+=================================================
+
+
+Production grade code only.
+
+
+No dummy data.
+
+
+Connect everything with APIs.
+
+
+Use validation.
+
+
+Handle errors.
+
+
+Add loading states.
+
+
+Use reusable components.
+
+
+Write scalable architecture.
+
+
+Think this system will handle:
+
+100 APMC markets
+
+10,000 Dalals
+
+10 lakh Farmers
+
+Millions of transactions.
+
+
+Before coding:
+
+Review existing structure.
+
+Create implementation plan.
+
+Then implement step by step.
+
+PHASE 4
+
+You are a Senior AI Product Architect, Marketplace Engineer, and Full Stack SaaS Developer.
+
+Digital APMC Platform:
+
+Phase 1:
+Architecture completed
+
+Phase 2:
+Authentication, Database, RBAC, SaaS foundation completed
+
+Phase 3:
+Dalal Management Engine completed
+(Farmers, Arrivals, Auctions, Sales, Payments, Reports)
+
+Now implement PHASE 4:
+
+"WhatsApp AI Assistant + Buyer Marketplace + Market Intelligence Platform"
+
+This phase converts the system from a management tool into a complete APMC ecosystem.
+
+
+================================================
+PART 1:
+WHATSAPP BUSINESS PLATFORM
+================================================
+
+
+Build WhatsApp communication engine.
+
+
+Architecture:
+
+
+Event Generated
+
+↓
+
+Notification Service
+
+↓
+
+Template Resolver
+
+↓
+
+WhatsApp Provider
+
+↓
+
+Delivery Tracking
+
+
+
+Support:
+
+Meta WhatsApp Cloud API
+
+
+Create provider architecture:
+
+providers/
+
+whatsapp/
+
+MetaProvider.ts
+
+MessageService.ts
+
+TemplateService.ts
+
+
+
+================================================
+DATABASE
+================================================
+
+
+Create tables:
+
+
+whatsapp_accounts
+
+
+fields:
+
+id
+
+dalalId
+
+phoneNumberId
+
+businessAccountId
+
+accessToken
+
+status
+
+
+
+whatsapp_templates
+
+
+fields:
+
+name
+
+category
+
+language
+
+body
+
+status
+
+
+
+whatsapp_messages
+
+
+fields:
+
+sender
+
+receiver
+
+message
+
+direction
+
+status
+
+providerMessageId
+
+
+
+================================================
+WHATSAPP BOT FEATURES
+================================================
+
+
+Farmers can message:
+
+
+Example:
+
+
+"bhav"
+
+
+Bot:
+
+
+Welcome Ahmedbhai
+
+
+Today's Jamnagar APMC Rates:
+
+
+Onion:
+
+Low:
+₹15/kg
+
+
+High:
+₹22/kg
+
+
+Demand:
+HIGH
+
+
+
+================================================
+
+
+Question:
+
+
+"maro maal"
+
+
+Bot:
+
+
+Current Active Lots:
+
+
+Tomato
+
+50 Crates
+
+
+Status:
+
+Sold
+
+
+Rate:
+
+₹750/crate
+
+
+Payment:
+
+Pending
+
+
+
+================================================
+
+
+Question:
+
+
+"payment"
+
+
+Bot:
+
+
+Pending Payment:
+
+
+₹25,000
+
+
+Expected:
+
+Tomorrow
+
+
+
+================================================
+AI MESSAGE UNDERSTANDING
+================================================
+
+
+Integrate AI intent detection.
+
+
+Examples:
+
+
+User:
+
+"Aaje marcha ketla?"
+
+
+Detect:
+
+
+Intent:
+
+MARKET_PRICE_QUERY
+
+
+Product:
+
+Chilli
+
+
+
+=====================================
+
+
+User:
+
+
+"Mara paisa baki ketla?"
+
+
+Intent:
+
+
+PAYMENT_QUERY
+
+
+
+================================================
+PART 2:
+HOTEL / BUYER MARKETPLACE
+================================================
+
+
+Create buyer ordering system.
+
+
+Buyer Types:
+
+
+Hotel
+
+Restaurant
+
+Retail Store
+
+Wholesaler
+
+
+
+================================================
+
+Buyer App Features:
+
+================================================
+
+
+Daily Requirement:
+
+
+Example:
+
+
+Hotel ABC
+
+
+Needs:
+
+
+Potato
+
+100 KG
+
+
+Onion
+
+50 KG
+
+
+Tomato
+
+40 KG
+
+
+
+Delivery:
+
+Morning 7 AM
+
+
+
+================================================
+
+ORDER FLOW
+
+================================================
+
+
+Buyer creates order
+
+↓
+
+System matches available dalals
+
+↓
+
+Dalal accepts
+
+↓
+
+APMC purchase
+
+↓
+
+Delivery
+
+↓
+
+Payment
+
+
+
+================================================
+ORDER MANAGEMENT
+================================================
+
+
+Order Status:
+
+
+CREATED
+
+ACCEPTED
+
+PROCESSING
+
+OUT_FOR_DELIVERY
+
+DELIVERED
+
+CANCELLED
+
+
+
+Create:
+
+
+Order Tracking
+
+
+Invoice
+
+
+Payment Status
+
+
+
+================================================
+PART 3:
+SMART MATCHING ENGINE
+================================================
+
+
+Create matching algorithm.
+
+
+Match:
+
+
+Buyer Demand
+
+
+with
+
+
+Dalal Inventory
+
+
+
+Based on:
+
+
+Product
+
+Quantity
+
+Location
+
+Price
+
+
+
+Example:
+
+
+Hotel needs:
+
+
+100 KG Onion
+
+
+System finds:
+
+
+Dalal A:
+
+500 KG available
+
+Price:
+₹20
+
+
+Match Score:
+
+95%
+
+
+
+================================================
+PART 4:
+MARKET RATE INTELLIGENCE
+================================================
+
+
+Create smart market dashboard.
+
+
+Collect data from:
+
+
+Sales
+
+Arrivals
+
+Orders
+
+
+
+Generate:
+
+
+Daily Rate
+
+
+Average Price
+
+
+Demand Trend
+
+
+Supply Trend
+
+
+
+================================================
+
+Price Prediction Structure:
+
+================================================
+
+
+Example:
+
+
+Tomato Tomorrow:
+
+
+Demand:
+
+HIGH
+
+
+Expected Price:
+
++8%
+
+
+
+Based on:
+
+
+Past 30 days price
+
+Arrival quantity
+
+Demand
+
+
+
+================================================
+PART 5:
+AI QUALITY CHECK STRUCTURE
+================================================
+
+
+Prepare AI image system.
+
+
+Farmer uploads:
+
+
+Product image
+
+
+Example:
+
+
+Onion Photo
+
+
+
+AI returns:
+
+
+Quality:
+
+Grade A
+
+
+Size:
+
+Medium
+
+
+Damage:
+
+5%
+
+
+Expected Market Price:
+
+₹18-22/kg
+
+
+
+Create architecture only:
+
+image_upload
+
+analysis_result
+
+confidence_score
+
+
+
+================================================
+PART 6:
+NOTIFICATION SYSTEM
+================================================
+
+
+Create notification engine.
+
+
+Channels:
+
+
+WhatsApp
+
+App
+
+Email
+
+
+
+Events:
+
+
+SALE_COMPLETED
+
+
+PAYMENT_RECEIVED
+
+
+ORDER_CREATED
+
+
+PRICE_CHANGED
+
+
+LOW_SUPPLY_ALERT
+
+
+
+================================================
+PART 7:
+MOBILE FIRST EXPERIENCE
+================================================
+
+
+Optimize UI for:
+
+
+Farmers
+
+Dalals
+
+Hotels
+
+
+
+Important:
+
+
+Gujarati support
+
+Large buttons
+
+Voice friendly
+
+Simple navigation
+
+
+
+================================================
+BUYER DASHBOARD
+================================================
+
+
+Show:
+
+
+Today's Orders
+
+Monthly Purchase
+
+Pending Payments
+
+Favorite Products
+
+
+
+================================================
+FARMER DASHBOARD
+================================================
+
+
+Show:
+
+
+My Products
+
+Sales
+
+Payments
+
+Market Rates
+
+
+
+================================================
+DALAL DASHBOARD UPGRADE
+================================================
+
+
+Add:
+
+
+Available Stock
+
+
+Buyer Demand
+
+
+WhatsApp Conversations
+
+
+Market Trends
+
+
+
+================================================
+SECURITY
+================================================
+
+
+Maintain tenant isolation.
+
+
+One dalal cannot access another dalal data.
+
+
+Secure WhatsApp tokens.
+
+
+Encrypt sensitive credentials.
+
+
+
+================================================
+SCALABILITY REQUIREMENTS
+================================================
+
+
+Design for:
+
+
+100+ APMC markets
+
+50,000 farmers
+
+10,000 hotels
+
+Millions WhatsApp messages
+
+
+
+Use:
+
+
+Queues
+
+Background Jobs
+
+Caching ready architecture
+
+
+
+================================================
+IMPORTANT
+================================================
+
+
+Do not create prototype code.
+
+Build like a funded AgriTech startup.
+
+Before coding:
+
+1. Review existing system
+2. Update database design
+3. Create migration
+4. Create services
+5. Implement APIs
+6. Build frontend
+
+Maintain clean architecture.
+
+PHASE 5
+
+You are a Senior AgriTech Product Architect, AI Engineer, SaaS Engineer, and UX Designer.
+
+We are building a Digital APMC Platform.
+
+The current product has:
+
+- Dalal SaaS foundation
+- Farmer management
+- Product arrivals
+- Sales
+- Commission
+- Payments
+- Reports
+- WhatsApp architecture
+- Buyer marketplace structure
+
+Now optimize this product based on REAL Indian APMC market behavior.
+
+Do not build fancy features first.
+
+Build features that a real Jamnagar/Gujarat APMC dalal will use daily.
+
+
+================================================
+IMPORTANT PRODUCT STRATEGY
+================================================
+
+Wrong priority:
+
+1. Farmer App
+2. AI features
+3. Marketplace
+
+
+Correct market adoption priority:
+
+
+1. Dalal SaaS
+
+↓
+
+2. WhatsApp Automation
+
+↓
+
+3. Farmer Access
+
+↓
+
+4. Hotel / Buyer Network
+
+↓
+
+5. AI Intelligence
+
+
+
+Focus on solving dalal pain first.
+
+
+================================================
+MODULE 1:
+GUJARATI VOICE ENTRY SYSTEM
+================================================
+
+
+This is a core feature.
+
+
+Problem:
+
+
+Dalals are busy.
+
+They do not want to fill long forms.
+
+They currently use:
+
+- Diary
+- Phone calls
+- WhatsApp voice
+
+
+Replace this with voice entry.
+
+
+
+Example:
+
+
+Dalal speaks in Gujarati:
+
+
+"Ahmedbhai Dhrol 50 katta dungri"
+
+
+
+System should understand:
+
+
+
+Farmer:
+
+Ahmedbhai
+
+
+Village:
+
+Dhrol
+
+
+Product:
+
+Dungri
+
+
+Quantity:
+
+50
+
+
+Unit:
+
+Katta
+
+
+
+Create automatic arrival entry.
+
+
+
+================================================
+VOICE PROCESSING FLOW
+================================================
+
+
+
+Voice Recording
+
+↓
+
+Speech To Text
+
+↓
+
+Gujarati Intent Parser
+
+↓
+
+Entity Extraction
+
+↓
+
+Data Confirmation
+
+↓
+
+Save Entry
+
+
+
+Example:
+
+
+Detected:
+
+
+Farmer:
+Ahmedbhai
+
+
+Product:
+Onion
+
+
+Quantity:
+50 Bags
+
+
+
+Show confirmation:
+
+
+"Save Entry?"
+
+
+YES / EDIT
+
+
+
+================================================
+SUPPORTED GUJARATI COMMANDS
+================================================
+
+
+Create flexible parser.
+
+
+
+Examples:
+
+
+Command:
+
+
+"Yusufbhai Jamnagar 100 kilo tameta"
+
+
+
+Output:
+
+
+Farmer:
+Yusufbhai
+
+
+City:
+Jamnagar
+
+
+Product:
+Tomato
+
+
+Weight:
+100 KG
+
+
+
+-----------------------------------
+
+
+Command:
+
+
+"Ahmedbhai na paisa ketla baki"
+
+
+
+Intent:
+
+
+PAYMENT_CHECK
+
+
+
+Response:
+
+
+Ahmedbhai Pending:
+
+₹25,000
+
+
+
+-----------------------------------
+
+
+Command:
+
+
+"Aaje dungri ketla ma gai"
+
+
+
+Intent:
+
+
+PRICE_QUERY
+
+
+Response:
+
+
+Today's Onion Average:
+
+₹20/kg
+
+
+
+================================================
+MODULE 2:
+FAST DALAL ENTRY MODE
+================================================
+
+
+Create mobile-first screen.
+
+
+Requirement:
+
+
+One screen entry.
+
+
+Fields:
+
+
+Farmer
+
+Product
+
+Quantity
+
+Quality
+
+
+Big buttons.
+
+
+No complex UI.
+
+
+Designed for:
+
+
+Morning APMC rush time.
+
+
+Target:
+
+
+Entry completed under 10 seconds.
+
+
+
+================================================
+MODULE 3:
+SMART FARMER DETECTION
+================================================
+
+
+When dalal says:
+
+
+"Ahmedbhai"
+
+
+
+System searches existing farmers.
+
+
+
+If multiple:
+
+
+Ahmedbhai Dhrol
+
+Ahmedbhai Kalavad
+
+
+Show suggestions.
+
+
+
+If not found:
+
+
+Quick create farmer.
+
+
+
+================================================
+MODULE 4:
+WHATSAPP AUTOMATION FIRST
+================================================
+
+
+After every important event:
+
+
+Auto WhatsApp.
+
+
+
+Arrival Created:
+
+
+Message:
+
+
+Ahmedbhai,
+
+Your Onion arrived:
+
+Quantity:
+50 Bags
+
+
+
+--------------------------------
+
+
+Sale Completed:
+
+
+Message:
+
+
+Your Onion Sold.
+
+
+Rate:
+
+₹20/kg
+
+
+Total:
+
+₹20,000
+
+
+Payment:
+
+Pending
+
+
+
+================================================
+MODULE 5:
+DALAL DIGITAL DIARY
+================================================
+
+
+Replace physical diary.
+
+
+
+Daily View:
+
+
+Today:
+
+Farmer
+
+Product
+
+Quantity
+
+Status
+
+
+Example:
+
+
+Ahmedbhai
+
+Dungri
+
+50 Katta
+
+Sold
+
+
+
+================================================
+
+Search:
+
+
+Farmer name
+
+Product
+
+Date
+
+Village
+
+
+
+================================================
+MODULE 6:
+HISAB / LEDGER SYSTEM
+================================================
+
+
+Very important.
+
+
+
+Voice:
+
+
+"Ahmedbhai no hisab"
+
+
+
+Show:
+
+
+Total Sales:
+
+₹2,50,000
+
+
+Paid:
+
+₹2,00,000
+
+
+Remaining:
+
+₹50,000
+
+
+
+================================================
+MODULE 7:
+GUJARATI FIRST UX
+================================================
+
+
+Design for local users.
+
+
+Rules:
+
+
+Gujarati language support
+
+Large text
+
+Large buttons
+
+Less typing
+
+Mobile friendly
+
+
+Most users are not technical.
+
+
+
+================================================
+MODULE 8:
+OFFLINE READY DESIGN
+================================================
+
+
+APMC internet can be unstable.
+
+
+Support:
+
+
+Offline entry
+
+Local storage
+
+Auto sync
+
+
+
+================================================
+TECHNICAL IMPLEMENTATION
+================================================
+
+
+Frontend:
+
+React
+TypeScript
+PWA
+
+
+Voice:
+
+Browser Speech API initially
+
+
+Create abstraction:
+
+
+VoiceProvider
+
+
+Future providers:
+
+
+Google Speech API
+
+OpenAI Whisper
+
+
+
+Backend:
+
+
+Node.js
+
+Express
+
+Prisma
+
+MySQL
+
+
+
+Create:
+
+
+voice_commands table
+
+
+Fields:
+
+
+id
+
+userId
+
+audioUrl
+
+rawText
+
+detectedIntent
+
+parsedData
+
+status
+
+
+
+================================================
+AI ARCHITECTURE
+================================================
+
+
+Do not hardcode commands.
+
+
+Create intent system:
+
+
+ARRIVAL_CREATE
+
+PAYMENT_QUERY
+
+PRICE_QUERY
+
+SALE_QUERY
+
+FARMER_SEARCH
+
+
+
+Create AI service layer:
+
+
+
+Input:
+
+
+Gujarati text
+
+
+Output:
+
+
+Structured JSON
+
+
+
+Example:
+
+
+Input:
+
+
+"Ahmedbhai Dhrol 50 katta dungri"
+
+
+
+Output:
+
+
+{
+ intent:"ARRIVAL_CREATE",
+
+ farmer:"Ahmedbhai",
+
+ village:"Dhrol",
+
+ product:"Dungri",
+
+ quantity:50,
+
+ unit:"katta"
+}
+
+
+
+================================================
+DO NOT BUILD NOW
+================================================
+
+
+Avoid:
+
+
+AI crop image checking
+
+Complex marketplace
+
+Farmer social features
+
+
+Those are future.
+
+
+
+================================================
+GOAL
+================================================
+
+
+Make a product where a Jamnagar APMC dalal says:
+
+
+"This saves my daily 2 hours"
+
+
+Build production quality.
+
+Think like a real AgriTech startup founder.
+
+Review current code.
+
+Plan migration.
+
+Then implement step by step.
+
+PHASE 5
+
+You are a Senior SaaS Architect, Full Stack Engineer, and Product Designer.
+
+We are building a production-ready Digital APMC Platform.
+
+Current Status:
+
+Completed:
+
+- Authentication system
+- Signup/Login working
+- JWT + RBAC security
+- Database migrations fixed
+- Tenant isolation fixed
+- Dalal dashboard completed
+- Dalal Profile creation working
+- Security audit completed
+
+Backend:
+Node.js
+Express
+TypeScript
+Prisma
+MySQL
+
+Frontend:
+React
+TypeScript
+Tailwind
+Shadcn UI
+
+
+Before moving to:
+
+- Gujarati Voice Entry
+- WhatsApp AI Bot
+- AI Intelligence
+
+Complete missing role experiences.
+
+
+=========================================
+GOAL
+=========================================
+
+Create complete role based dashboards:
+
+1. Farmer Dashboard
+2. Buyer Dashboard
+3. Admin Dashboard
+4. Role based routing/navigation
+
+
+Do not rewrite existing Dalal module.
+
+Extend current architecture.
+
+
+=========================================
+PART 1:
+ROLE BASED ROUTING SYSTEM
+=========================================
+
+
+After login:
+
+Detect user role.
+
+
+Redirect:
+
+
+DALAL
+
+↓
+
+/dalal/dashboard
+
+
+
+FARMER
+
+↓
+
+/farmer/dashboard
+
+
+
+BUYER
+
+↓
+
+/buyer/dashboard
+
+
+
+APMC_ADMIN
+
+↓
+
+/admin/dashboard
+
+
+
+SUPER_ADMIN
+
+↓
+
+/admin/dashboard
+
+
+
+Create:
+
+ProtectedRoute
+
+RoleGuard
+
+
+Prevent:
+
+Farmer accessing dalal pages
+
+Buyer accessing admin pages
+
+
+
+Example:
+
+
+Farmer tries:
+
+
+/admin/users
+
+
+Return:
+
+Access Denied
+
+
+
+=========================================
+PART 2:
+FARMER DASHBOARD
+=========================================
+
+
+Build farmer experience.
+
+
+Remember:
+
+Farmers are not technical users.
+
+Simple mobile-first UI.
+
+
+
+Dashboard Cards:
+
+
+My Active Products
+
+Total Sales
+
+Pending Payments
+
+Today's Market Rates
+
+
+
+=========================================
+
+
+MY MAAL MODULE
+
+=========================================
+
+
+Show farmer arrivals:
+
+
+Example:
+
+
+Product:
+
+Dungri
+
+
+Quantity:
+
+50 Katta
+
+
+Dalal:
+
+Ahmed Traders
+
+
+Status:
+
+ARRIVED / SOLD
+
+
+Date:
+
+06 July
+
+
+
+Filters:
+
+Date
+
+Product
+
+Status
+
+
+
+=========================================
+
+
+MY SALES MODULE
+
+=========================================
+
+
+Show:
+
+
+Product
+
+Quantity
+
+Sold Rate
+
+Total Amount
+
+Commission
+
+Final Amount
+
+
+Example:
+
+
+Onion
+
+1000 KG
+
+
+Rate:
+
+₹20/KG
+
+
+Total:
+
+₹20,000
+
+
+Commission:
+
+₹1000
+
+
+Farmer Gets:
+
+₹19,000
+
+
+
+=========================================
+
+PAYMENT MODULE
+
+=========================================
+
+
+Show simple ledger:
+
+
+Total Sale:
+
+₹2,50,000
+
+
+Received:
+
+₹2,00,000
+
+
+Pending:
+
+₹50,000
+
+
+
+Payment History:
+
+
+Date
+
+Amount
+
+Mode
+
+
+Cash
+
+UPI
+
+Bank
+
+
+
+=========================================
+
+MARKET RATE MODULE
+
+=========================================
+
+
+Show APMC rates:
+
+
+Product
+
+Low Price
+
+High Price
+
+Average Price
+
+Demand
+
+
+
+Example:
+
+
+Jamnagar APMC
+
+
+Onion:
+
+₹15 - ₹22 KG
+
+
+Demand:
+
+HIGH
+
+
+
+=========================================
+PART 3:
+BUYER DASHBOARD
+=========================================
+
+
+Buyer Types:
+
+
+Hotel
+
+Restaurant
+
+Retailer
+
+Wholesaler
+
+
+
+Dashboard Cards:
+
+
+Today's Orders
+
+Monthly Purchase
+
+Pending Payments
+
+Active Orders
+
+
+
+=========================================
+
+ORDER MANAGEMENT
+
+=========================================
+
+
+Buyer can:
+
+
+Create Order
+
+
+Fields:
+
+
+Product
+
+Quantity
+
+Expected Price
+
+Delivery Date
+
+
+
+Example:
+
+
+Hotel ABC needs:
+
+
+Potato:
+
+100 KG
+
+
+Onion:
+
+50 KG
+
+
+Tomato:
+
+40 KG
+
+
+
+=========================================
+
+
+PURCHASE HISTORY
+
+=========================================
+
+
+Show:
+
+
+Date
+
+Product
+
+Dalal
+
+Quantity
+
+Rate
+
+Amount
+
+
+
+=========================================
+
+BUYER PAYMENT LEDGER
+
+=========================================
+
+
+Show:
+
+
+Total Purchase
+
+Paid
+
+Remaining
+
+
+
+=========================================
+PART 4:
+ADMIN DASHBOARD
+=========================================
+
+
+Create APMC management dashboard.
+
+
+
+Cards:
+
+
+Total Dalals
+
+Total Farmers
+
+Total Buyers
+
+Today's Arrivals
+
+Today's Sales
+
+Total Transactions
+
+
+
+=========================================
+
+
+USER MANAGEMENT
+
+=========================================
+
+
+Admin can view:
+
+
+Dalals
+
+Farmers
+
+Buyers
+
+
+
+Features:
+
+
+Search
+
+Filter
+
+Status
+
+
+Activate
+
+Deactivate
+
+
+
+=========================================
+
+REPORT MODULE
+
+=========================================
+
+
+Reports:
+
+
+Daily Sales
+
+Product Wise Sales
+
+Dalal Performance
+
+Payment Pending
+
+
+
+Filters:
+
+
+Date Range
+
+Product
+
+User
+
+
+
+=========================================
+PART 5:
+ROLE BASED SIDEBAR
+=========================================
+
+
+Create dynamic navigation.
+
+
+DALAL MENU:
+
+
+Dashboard
+
+Farmers
+
+Arrivals
+
+Sales
+
+Payments
+
+Reports
+
+
+
+--------------------
+
+
+FARMER MENU:
+
+
+Dashboard
+
+My Maal
+
+Sales
+
+Payments
+
+Market Rates
+
+
+
+--------------------
+
+
+BUYER MENU:
+
+
+Dashboard
+
+Orders
+
+Purchase History
+
+Payments
+
+
+
+--------------------
+
+
+ADMIN MENU:
+
+
+Dashboard
+
+Users
+
+APMC Reports
+
+Settings
+
+
+
+=========================================
+PART 6:
+API IMPLEMENTATION
+=========================================
+
+
+Create APIs:
+
+
+GET:
+
+/farmer/dashboard
+
+
+GET:
+
+/farmer/sales
+
+
+GET:
+
+/farmer/payments
+
+
+
+-------------------
+
+
+GET:
+
+/buyer/dashboard
+
+
+GET:
+
+/buyer/orders
+
+
+GET:
+
+/buyer/payments
+
+
+
+-------------------
+
+
+GET:
+
+/admin/dashboard
+
+
+GET:
+
+/admin/users
+
+
+GET:
+
+/admin/reports
+
+
+
+=========================================
+SECURITY REQUIREMENTS
+=========================================
+
+
+Very Important:
+
+
+Maintain tenant isolation.
+
+
+Farmer:
+
+Only own data.
+
+
+Buyer:
+
+Only own orders.
+
+
+Dalal:
+
+Only own farmers.
+
+
+Admin:
+
+Only assigned APMC.
+
+
+
+Never expose password fields.
+
+
+Use existing RBAC middleware.
+
+
+
+=========================================
+UI REQUIREMENTS
+=========================================
+
+
+Build like a premium SaaS.
+
+
+Mobile first.
+
+
+Gujarati farmer friendly.
+
+
+Use:
+
+Reusable Cards
+
+Tables
+
+Filters
+
+Empty States
+
+Loading States
+
+Error Handling
+
+
+
+No dummy data.
+
+
+Connect real APIs.
+
+
+
+=========================================
+TESTING
+=========================================
+
+
+Test:
+
+
+Register Farmer
+
+Login Farmer
+
+Dashboard Load
+
+
+Register Buyer
+
+Login Buyer
+
+Dashboard Load
+
+
+Admin Login
+
+Reports
+
+
+Role restriction.
+
+
+
+Use browser testing.
+
+
+=========================================
+IMPORTANT
+=========================================
+
+
+Do not rebuild existing work.
+
+Do not break Dalal dashboard.
+
+Analyze current architecture first.
+
+Create implementation plan.
+
+Then implement step by step.
+
+Production quality only.
+
+PHASE 6
+
+You are a Senior AI Engineer, Voice Product Architect, SaaS Developer, and UX Designer.
+
+We are building a production-ready Digital APMC Platform.
+
+Current Completed:
+
+- Authentication
+- RBAC
+- Tenant Security
+- Database
+- Dalal Dashboard
+- Farmer Dashboard
+- Buyer Dashboard
+- Admin Dashboard
+- Role Based Routing
+
+
+Now implement:
+
+PHASE:
+Gujarati Voice Entry + Smart Dalal Assistant
+
+
+This is the most important feature for real APMC adoption.
+
+
+=================================================
+BUSINESS PROBLEM
+=================================================
+
+Indian APMC dalals work very fast.
+
+During morning rush:
+
+They don't have time to fill forms.
+
+
+Currently they use:
+
+- Paper diary
+- Phone calls
+- WhatsApp voice notes
+
+
+Replace this with:
+
+AI Voice Entry System.
+
+
+
+=================================================
+CORE FEATURE:
+GUJARATI VOICE ENTRY
+=================================================
+
+
+Example:
+
+
+Dalal speaks:
+
+
+"Ahmedbhai Dhrol 50 katta dungri"
+
+
+
+System understands:
+
+
+{
+ farmer:"Ahmedbhai",
+
+ village:"Dhrol",
+
+ product:"Dungri",
+
+ quantity:50,
+
+ unit:"katta"
+}
+
+
+
+Automatically create arrival entry.
+
+
+
+=================================================
+VOICE WORKFLOW
+=================================================
+
+
+Mobile microphone
+
+↓
+
+Speech to Text
+
+↓
+
+Gujarati Text Processing
+
+↓
+
+Intent Detection
+
+↓
+
+Entity Extraction
+
+↓
+
+Show Confirmation
+
+↓
+
+Save Record
+
+
+
+=================================================
+FRONTEND IMPLEMENTATION
+=================================================
+
+
+Create:
+
+
+Voice Entry Button
+
+
+Large microphone button.
+
+
+Screen:
+
+
+🎤 Tap and Speak
+
+
+Listening...
+
+
+Processing...
+
+
+Detected:
+
+
+
+Farmer:
+
+Ahmedbhai
+
+
+Product:
+
+Dungri
+
+
+Qty:
+
+50 Katta
+
+
+
+Buttons:
+
+
+Confirm Save
+
+
+Edit
+
+
+Cancel
+
+
+
+=================================================
+VOICE COMMAND TYPES
+=================================================
+
+
+Support multiple intents.
+
+
+
+1)
+
+CREATE ARRIVAL
+
+
+
+Example:
+
+
+"Yusufbhai Jamnagar 100 kilo tameta"
+
+
+
+Extract:
+
+
+Farmer:
+
+Yusufbhai
+
+
+Village:
+
+Jamnagar
+
+
+Product:
+
+Tomato
+
+
+Quantity:
+
+100
+
+
+Unit:
+
+KG
+
+
+
+=================================================
+
+
+2)
+
+CHECK FARMER HISAB
+
+
+
+Example:
+
+
+"Ahmedbhai no hisab"
+
+
+
+Intent:
+
+
+PAYMENT_QUERY
+
+
+
+Response:
+
+
+Ahmedbhai
+
+
+Total Sale:
+
+₹2,50,000
+
+
+Paid:
+
+₹2,00,000
+
+
+Remaining:
+
+₹50,000
+
+
+
+=================================================
+
+
+3)
+
+MARKET RATE QUERY
+
+
+
+Example:
+
+
+"Aaje dungri ketla ma gai"
+
+
+
+Intent:
+
+
+MARKET_PRICE
+
+
+
+Response:
+
+
+Onion:
+
+
+Low:
+
+₹15
+
+
+High:
+
+₹22
+
+
+Average:
+
+₹18
+
+
+
+=================================================
+
+
+4)
+
+SALE SEARCH
+
+
+
+Example:
+
+
+"Kal na tameta na vechan batavo"
+
+
+
+Intent:
+
+
+SALE_SEARCH
+
+
+
+Return:
+
+
+Yesterday Tomato Sales
+
+
+
+=================================================
+AI INTENT ENGINE
+=================================================
+
+
+Create AI service layer.
+
+
+Do not hardcode.
+
+
+Architecture:
+
+
+services/
+
+ai/
+
+IntentService.ts
+
+EntityExtractor.ts
+
+GujaratiParser.ts
+
+
+
+Input:
+
+
+Gujarati sentence
+
+
+
+Output:
+
+
+Standard JSON
+
+
+
+Example:
+
+
+Input:
+
+
+"Ahmedbhai Dhrol 50 katta dungri"
+
+
+
+Output:
+
+
+{
+ intent:"CREATE_ARRIVAL",
+
+ confidence:0.95,
+
+ data:{
+ farmerName:"Ahmedbhai",
+
+ village:"Dhrol",
+
+ product:"Onion",
+
+ quantity:50,
+
+ unit:"Bag"
+ }
+
+}
+
+
+
+=================================================
+DATABASE
+=================================================
+
+
+Create:
+
+
+voice_commands table
+
+
+
+Fields:
+
+
+id
+
+userId
+
+originalAudio
+
+transcript
+
+language
+
+intent
+
+confidence
+
+parsedJson
+
+status
+
+createdAt
+
+
+
+Store every command for learning.
+
+
+
+=================================================
+PRODUCT DICTIONARY
+=================================================
+
+
+Create Gujarati product mapping.
+
+
+
+Examples:
+
+
+Dungri
+Dungali
+Onion
+
+=
+
+ONION
+
+
+
+Bateta
+Potato
+
+=
+
+POTATO
+
+
+
+Marcha
+Chilli
+
+=
+
+CHILLI
+
+
+
+Tameta
+Tomato
+
+=
+
+TOMATO
+
+
+
+Support spelling mistakes.
+
+
+
+=================================================
+SMART FARMER MATCHING
+=================================================
+
+
+If voice says:
+
+
+"Ahmedbhai"
+
+
+
+Search farmer database.
+
+
+
+If one found:
+
+
+Auto select.
+
+
+
+If multiple:
+
+
+Show:
+
+
+Ahmedbhai Dhrol
+
+Ahmedbhai Kalavad
+
+
+
+If none:
+
+
+Suggest:
+
+
+Create new farmer?
+
+
+
+=================================================
+OFFLINE SUPPORT
+=================================================
+
+
+APMC internet can be weak.
+
+
+Support:
+
+
+Save locally
+
+
+Sync later
+
+
+Queue pending commands
+
+
+
+=================================================
+VOICE HISTORY
+=================================================
+
+
+Create page:
+
+
+Voice Entries
+
+
+
+Show:
+
+
+Command
+
+Result
+
+Status
+
+Date
+
+
+
+Example:
+
+
+"50 katta dungri"
+
+
+Created Arrival
+
+
+Success
+
+
+
+=================================================
+SECURITY
+=================================================
+
+
+Voice command follows same RBAC.
+
+
+Dalal only creates own entries.
+
+
+No cross tenant data.
+
+
+
+=================================================
+FUTURE READY
+=================================================
+
+
+Create provider system:
+
+
+VoiceProvider Interface
+
+
+
+Initial:
+
+
+Browser Speech API
+
+
+
+Future:
+
+
+Google Speech
+
+OpenAI Whisper
+
+
+
+Do not tightly couple.
+
+
+
+=================================================
+UI DESIGN
+=================================================
+
+
+Target users:
+
+
+40-60 year old dalals.
+
+
+
+Rules:
+
+
+Very large buttons
+
+Gujarati labels
+
+Less typing
+
+Fast workflow
+
+
+
+Goal:
+
+
+Create entry under 10 seconds.
+
+
+
+=================================================
+TEST CASES
+=================================================
+
+
+Test:
+
+
+Gujarati voice input
+
+Manual text input fallback
+
+Wrong words
+
+Multiple farmers
+
+Offline mode
+
+Save arrival
+
+
+=================================================
+IMPORTANT
+=================================================
+
+
+Do not create demo feature.
+
+Build production-ready voice system.
+
+Think like this will be used every morning in a real APMC mandi.
+
+Review existing code.
+
+Plan.
+
+Implement step by step.
+
+
+
+PHASE 7(Pending)
+You are a Senior QA Architect, Security Engineer, Full Stack Engineer, and Product Owner.
+
+You have 15+ years experience testing production SaaS products, ERP systems, marketplaces, and financial platforms.
+
+We have built:
+
+Digital APMC Platform
+
+Tech Stack:
+
+Frontend:
+React
+TypeScript
+Tailwind
+Shadcn UI
+
+Backend:
+Node.js
+Express
+TypeScript
+Prisma ORM
+
+Database:
+MySQL
+
+Architecture:
+Multi Role SaaS
+RBAC
+Multi Tenant
+
+
+================================================
+YOUR TASK
+================================================
+
+Perform a complete end-to-end production readiness audit.
+
+Do not assume anything works.
+
+Think like:
+
+- Real Jamnagar APMC Dalal
+- Farmer
+- Hotel Buyer
+- Admin
+- Hacker
+- QA Tester
+
+
+Test everything from browser and API level.
+
+
+================================================
+STEP 1:
+ENVIRONMENT VALIDATION
+================================================
+
+
+Check:
+
+Frontend starts correctly
+
+Backend starts correctly
+
+Database connected
+
+Prisma migrations correct
+
+Seed data working
+
+Environment variables configured
+
+
+Verify:
+
+
+npm install
+
+npm build
+
+npm run dev
+
+npm run production
+
+
+No console errors.
+
+No TypeScript errors.
+
+
+
+================================================
+STEP 2:
+AUTHENTICATION TESTING
+================================================
+
+
+Test complete auth flow.
+
+
+Signup:
+
+
+Create:
+
+Dalal Account
+
+Farmer Account
+
+Buyer Account
+
+
+
+Verify:
+
+User created
+
+Correct profile created
+
+Correct role assigned
+
+
+Test:
+
+
+Login
+
+Logout
+
+Refresh Token
+
+Expired Token
+
+Wrong Password
+
+Invalid User
+
+Disabled User
+
+
+Security:
+
+Password never returned
+
+Token secure
+
+Session handling correct
+
+
+
+================================================
+STEP 3:
+ROLE BASED ACCESS TESTING
+================================================
+
+
+Test RBAC strictly.
+
+
+DALAL:
+
+
+Can access:
+
+Dashboard
+
+Farmers
+
+Arrivals
+
+Sales
+
+Payments
+
+
+Cannot access:
+
+Admin
+
+Other dalal data
+
+
+
+================
+
+
+FARMER:
+
+
+Can access:
+
+Own Maal
+
+Own Sales
+
+Own Payments
+
+Market Rate
+
+
+Cannot see other farmer data.
+
+
+
+================
+
+
+BUYER:
+
+
+Can access:
+
+Orders
+
+Purchase
+
+Payments
+
+
+Cannot access dalal private data.
+
+
+
+================
+
+
+ADMIN:
+
+
+Can access:
+
+Users
+
+Reports
+
+APMC Overview
+
+
+
+================================================
+STEP 4:
+REAL APMC BUSINESS FLOW TEST
+================================================
+
+
+Create real scenario.
+
+
+Example:
+
+
+Farmer:
+
+Ahmedbhai
+
+Village:
+
+Dhrol
+
+
+
+Dalal:
+
+Zubair Traders
+
+
+
+Buyer:
+
+ABC Hotel
+
+
+
+Test complete journey:
+
+
+
+Farmer Registration
+
+
+↓
+
+
+Dalal adds Farmer
+
+
+↓
+
+
+Create Arrival:
+
+
+
+Product:
+
+Dungri
+
+
+Qty:
+
+50 Katta
+
+
+Quality:
+
+Grade A
+
+
+
+↓
+
+
+Create Sale:
+
+
+Buyer:
+
+ABC Hotel
+
+
+Rate:
+
+₹20/kg
+
+
+
+↓
+
+
+Calculate:
+
+
+Total Amount
+
+Commission
+
+Expenses
+
+Farmer Payment
+
+
+
+↓
+
+
+Payment Settlement
+
+
+↓
+
+
+Receipt Generate
+
+
+↓
+
+
+Reports Update
+
+
+
+Verify database after every step.
+
+
+
+================================================
+STEP 5:
+FINANCIAL TESTING
+================================================
+
+
+Very important.
+
+
+Check:
+
+
+Commission calculation
+
+Partial payment
+
+Pending payment
+
+Buyer due
+
+Farmer ledger
+
+
+
+Example:
+
+
+Sale:
+
+₹100000
+
+
+Commission:
+
+5%
+
+
+Expected:
+
+
+₹5000
+
+
+
+Verify:
+
+
+No rounding mistakes
+
+No negative amount
+
+No duplicate payment
+
+
+
+================================================
+STEP 6:
+WHATSAPP SYSTEM TESTING
+================================================
+
+
+Test architecture.
+
+
+Events:
+
+
+SALE_COMPLETED
+
+PAYMENT_RECEIVED
+
+ORDER_CREATED
+
+
+
+Verify:
+
+
+Correct message generated
+
+Correct user selected
+
+Message stored
+
+Status updated
+
+
+
+================================================
+STEP 7:
+GUJARATI VOICE ENTRY TESTING
+================================================
+
+
+Test:
+
+
+Voice:
+
+
+"Ahmedbhai Dhrol 50 katta dungri"
+
+
+
+Expected:
+
+
+{
+ farmer:"Ahmedbhai",
+ village:"Dhrol",
+ product:"Dungri",
+ qty:50,
+ unit:"katta"
+}
+
+
+
+Test:
+
+
+Wrong spelling
+
+Multiple farmers
+
+Unknown farmer
+
+No internet
+
+
+
+Verify:
+
+Confirmation screen
+
+Edit option
+
+Save entry
+
+
+
+================================================
+STEP 8:
+BUYER MARKETPLACE TEST
+================================================
+
+
+Test:
+
+
+Hotel creates order.
+
+
+Example:
+
+
+Potato 100KG
+
+Onion 50KG
+
+
+
+Verify:
+
+
+Order created
+
+Dalal receives
+
+Status changes:
+
+
+CREATED
+
+ACCEPTED
+
+PROCESSING
+
+DELIVERED
+
+
+
+Payment updated.
+
+
+
+================================================
+STEP 9:
+DATABASE AUDIT
+================================================
+
+
+Review Prisma schema.
+
+
+Check:
+
+
+Relations
+
+Indexes
+
+Foreign keys
+
+Cascade rules
+
+
+Verify:
+
+
+No orphan records
+
+No duplicate data
+
+Soft delete working
+
+
+Check performance:
+
+
+
+1000 farmers
+
+10000 arrivals
+
+100000 sales
+
+
+
+================================================
+STEP 10:
+API TESTING
+================================================
+
+
+Test all endpoints using automated tests.
+
+
+Check:
+
+
+Status codes
+
+Validation errors
+
+Wrong input
+
+Unauthorized request
+
+Large payload
+
+
+Create:
+
+API test report.
+
+
+
+================================================
+STEP 11:
+FRONTEND QA
+================================================
+
+
+Test:
+
+
+Chrome
+
+Mobile screen
+
+Tablet screen
+
+
+Check:
+
+
+Loading states
+
+Empty states
+
+Error messages
+
+Form validation
+
+Navigation
+
+Refresh page
+
+
+
+================================================
+STEP 12:
+SECURITY AUDIT
+================================================
+
+
+Perform security review.
+
+
+Check:
+
+
+SQL Injection
+
+XSS
+
+IDOR
+
+Broken Auth
+
+Role bypass
+
+Token leak
+
+Sensitive data leak
+
+
+
+Try:
+
+
+Access another user's data manually.
+
+
+Example:
+
+
+Dalal A tries:
+
+/api/farmers/{other_id}
+
+
+Should fail.
+
+
+
+================================================
+STEP 13:
+PERFORMANCE TEST
+================================================
+
+
+Check:
+
+
+API response time
+
+
+Database queries
+
+
+Slow pages
+
+
+Memory usage
+
+
+
+Optimize:
+
+Indexes
+
+Queries
+
+Caching
+
+
+
+================================================
+STEP 14:
+PRODUCTION CHECKLIST
+================================================
+
+
+Verify:
+
+
+.env.example updated
+
+Logs
+
+Error monitoring ready
+
+Build successful
+
+No console.log secrets
+
+No hardcoded URLs
+
+CORS correct
+
+Rate limiting enabled
+
+
+
+================================================
+STEP 15:
+CREATE FINAL REPORT
+================================================
+
+
+Generate:
+
+
+TEST_REPORT.md
+
+
+Include:
+
+
+1. Passed Features
+
+2. Failed Features
+
+3. Critical Bugs
+
+4. Security Issues
+
+5. Performance Issues
+
+6. Recommended Fix Priority
+
+
+
+Priority:
+
+
+P0 = Must fix before users
+
+P1 = Important
+
+P2 = Improvement
+
+
+
+================================================
+IMPORTANT RULES
+================================================
+
+
+Do not hide bugs.
+
+Do not say "everything works" without testing.
+
+Use browser automation where possible.
+
+Test like this product will launch tomorrow in real Jamnagar APMC.
+
+Find problems before customers find them.
+
+After finding bugs:
+
+Fix P0 and P1 issues.
+
+Do not change product design without approval.
+
+
+
+
+customer dalal ne mokli sake ke mari pase aatlo mal che aava dav ke nahi whatsapp ma aave ne dalal ne dashbord ma dekhai.
+
+
+Zubair, tamara **Digital APMC SaaS (React + Node + Prisma + MySQL)** mate Vercel use kari sako, pan full project mate best setup thodu alag hase.
+
+Tamaro stack:
+
+```text
+Frontend:
+React + TypeScript + Tailwind
+
+Backend:
+Node.js + Express + Prisma
+
+Database:
+MySQL
+```
+
+Aa mate mara hisabe best production architecture:
+
+```text
+              User
+               |
+               |
+        Vercel CDN
+               |
+               |
+        React Frontend
+               |
+               |
+        Node API Server
+               |
+               |
+          Prisma ORM
+               |
+               |
+          MySQL DB
+```
+
+### Vercel ma shu mukvu?
+
+✅ Frontend:
+
+```
+React
+Tailwind
+Shadcn
+PWA
+```
+
+Vercel par perfect.
+
+Fast:
+
+* CDN
+* SSL
+* Auto deploy
+* GitHub connect
+
+---
+
+### Backend Vercel par mukvu?
+
+Node Express API mate hu recommend nahi karu.
+
+Kem?
+
+Tamara system ma future:
+
+* WhatsApp webhook
+* Background jobs
+* Queue
+* PDF generation
+* Voice processing
+* Long running tasks
+
+aavse.
+
+Vercel serverless ma aa limitations aavse.
+
+Better:
+
+Frontend:
+
+```
+Vercel
+```
+
+Backend:
+
+```
+Render / Railway / VPS
+```
+
+Database:
+
+```
+Managed MySQL
+```
+
+---
+
+Tamara mate best low budget:
+
+### Option 1 (Starting)
+
+```
+React
+ |
+Vercel (Free)
+ |
+Node API
+ |
+Railway
+ |
+MySQL Railway
+```
+
+Cost ochho.
+
+---
+
+### Option 2 (Jamnagar real users mate)
+
+```
+Frontend:
+Vercel
+
+Backend:
+DigitalOcean VPS
+
+Database:
+MySQL
+
+Storage:
+S3
+```
+
+Approx:
+
+₹500-1000/month.
+
+---
+
+Deploy steps:
+
+### 1) Frontend
+
+GitHub push:
+
+```
+apmc-platform/
+|
+apps/
+  web/
+  api/
+```
+
+Vercel:
+
+Import Project
+
+Root:
+
+```
+apps/web
+```
+
+Build:
+
+```bash
+npm run build
+```
+
+Output:
+
+```
+dist
+```
+
+ENV:
+
+```env
+VITE_API_URL=https://api.yourdomain.com
+```
+
+Deploy.
+
+---
+
+### 2) Backend
+
+Server:
+
+clone repo:
+
+```bash
+git clone repo
+```
+
+Install:
+
+```bash
+cd apps/api
+
+npm install
+```
+
+ENV:
+
+```env
+DATABASE_URL=mysql://user:pass@host:3306/apmc
+
+JWT_SECRET=
+
+PORT=4000
+```
+
+Migration:
+
+```bash
+npx prisma migrate deploy
+
+npx prisma generate
+```
+
+Build:
+
+```bash
+npm run build
+```
+
+Run:
+
+```bash
+pm2 start dist/index.js
+```
+
+---
+
+### 3) Domain
+
+Example:
+
+```
+app.apmcflow.com
+        |
+        Vercel
+
+
+api.apmcflow.com
+        |
+        VPS
+```
+
+---
+
+Mara hisabe tamara project mate:
+
+❌ Vercel only = nahi
+✅ Vercel + VPS = best
+
+Reason:
+
+Tamari app normal website nathi.
+
+Aa future ma:
+
+* WhatsApp messages
+* AI
+* Voice
+* Notifications
+* Cron jobs
+* Queue
+
+handle karse.
+
+Etle production jevu setup atyarthi karo.
+
+MVP demo mate:
+Vercel frontend + Railway backend easiest che.
+Real APMC launch mate:
+Vercel + DigitalOcean/AWS VPS.
+
+
+
+
+૧. મણ (Mann - 20 KG) ની ગણતરી અને ઓટો-કન્વર્ઝન (સૌથી મોટું મિસિંગ)
+ગુજરાત (સૌરાષ્ટ્ર) ની બધી જ APMCમાં શાકભાજી અને અનાજનો ભાવ ૨૦ કિલો (૧ મણ) ના આધારે બોલાય છે (જેમ કે: ડુંગળીના ₹૪૦૦/મણ કે મરચાના ₹૮૦૦/મણ).
+
+શું મિસિંગ છે: તમે ડેટાબેઝમાં sellingRate (₹/KG) રાખ્યો છે. દલાલ ક્યારેય કિલોના ભાવે એન્ટ્રી નહીં કરે, તે મણના ભાવે જ કરશે.
+
+કેવી રીતે સુધારવું: સિસ્ટમમાં એન્ટ્રી કરતી વખતે દલાલ ભાવ "રૂપિયા પ્રતિ મણ" માં નાખે, પરંતુ બેકએન્ડમાં ગણતરી માટે અને ફ્યુચર AI મોડ્યુલ માટે તે ઓટોમેટિકલી કિલોમાં પણ કન્વર્ટ થઈને સ્ટોર થાય. (૧ મણ = ૨૦ કિલો).
+
+૨. હરાજીની પ્રક્રિયા (Live Auction Workflow)
+શાકભાજી માર્કેટમાં સવારે માલ આવે ત્યારે ખુલ્લી હરાજી કે ચોપડી પર હરાજી થાય છે.
+
+શું મિસિંગ છે: એક જ ખેડૂત (દા.ત. અહેમદભાઈ) ડુંગળીની ૫૦ ગુણી (કટ્ટા) લાવ્યા હોય, તો હરાજીમાં એવું બની શકે કે ૨૦ ગુણી કોઈ એક વેપારી (XYZ Traders) ઊંચા ભાવે લે અને બાકીની ૩૦ ગુણી બીજો વેપારી (ABC Traders) થોડા નીચા ભાવે લે.
+
+કેવી રીતે સુધારવું: એક અરાઇવલ (Arrival Entry) સામે મલ્ટિપલ સેલ્સ એન્ટ્રી (Multiple Split Sales) થવાની જોગવાઈ હોવી જોઈએ. આખેઆખો લોટ એક જ વેપારી લઈ લે એવું રોજ નથી બનતું.
+
+૩. વજનમાં ઘટ (Wastage / Weighment Deduction)
+શાકભાજી (ખાસ કરીને ટમેટા, કોબીજ, ફ્લાવર, લીલા મરચા) માં ઘાટો-વિકારો ખૂબ હોય છે. સવારે વજન કર્યું હોય અને સાંજ સુધીમાં પાણી સૂકાઈ જવાથી અથવા બગાડ નીકળવાથી વજન ઘટી જાય છે.
+
+શું મિસિંગ છે: વેપારી જ્યારે માલ પોતાના ગોડાઉને લઈ જાય ત્યારે તે વજન ફરી ચેક કરે છે અને દલાલ પાસે "વજન ઘટ" અથવા "બગાડ કપાત" માગે છે.
+
+કેવી રીતે સુધારવું: Sales કે Billing મોડ્યુલમાં વેપારીના બિલમાંથી વજન ઘટ કે નુકસાનીના ટકા બાદ કરવાનું ફીચર હોવું જરૂરી છે, નહીંતર દલાલનો હિસાબ ક્યારેય નહિ મળે.
+
+૪. મંડીના ચોક્કસ ખર્ચાઓ (Specific Mandi Expenses)
+તમે Labour, Transport, Market Fee લખ્યા છે, પણ ગુજરાતની મંડીમાં આના ચોક્કસ દેશી નામો અને ગણતરીના નિયમો છે:
+
+મજૂરી (Labour/Tolam): આ ઘણીવાર ફિક્સ હોય છે (જેમ કે ₹૧૦ પ્રતિ કટ્ટો કે પ્રતિ ધડો).
+
+તોલાઈ/ચાર્જ: માલ જોખવાનો ચાર્જ.
+
+ધડો / કટ્ટા બાદ (Tara/Empty Bag Weight): પાકા વજનમાંથી બારદાન (કોથળો કે પ્લાસ્ટિક કેરેટ) નું વજન બાદ કરવું પડે. જો ૫૦ કેરેટ ટમેટા હોય, તો દરેક કેરેટનું ૧.૫ કે ૨ કિલો વજન (તારા) કુલ વજનમાંથી ઓટોમેટિક બાદ થવું જોઈએ. આ કેલ્ક્યુલેટર ખૂબ જરૂરી છે.
+
+૫. ઉધાર-જમા અને વ્યાજની સિસ્ટમ (The Finance Core)
+તમે લેજર (Ledger) બનાવ્યું છે તે બહુ સારું કર્યું, પણ ભારતીય APMC ના દલાલો વાસ્તવમાં "ફાઇનાન્સર" નું કામ કરે છે.
+
+શું મિસિંગ છે: 1.  ખેડૂત એડવાન્સ ઉપાડ: ખેડૂત પાક વાવતી વખતે કે ચોમાસા પહેલાં દલાલ પાસેથી એડવાન્સમાં પૈસા (રૂપિયા લોન તરીકે) લઈ જાય છે. જ્યારે તે પાક વેચવા આવે ત્યારે દલાલ તેના બિલમાંથી એ જૂના એડવાન્સ પૈસા કાપી લે છે.
+2.  વેપારી ઉધાર: ખરીદનાર (Hotel કે Wholesaler) માલ રોજ સવારે લઈ જશે પણ પૈસા અઠવાડિયે કે મહિને આપશે.
+
+કેવી રીતે સુધારવું: ખેડૂતના ખાતામાં "Advance Payment / Debit" ની એન્ટ્રી હોવી જોઈએ જે ફાઇનલ સેટલમેન્ટ વખતે ઓટો-ડેડક્ટ થાય.
+
+૬. બારદાન/કેરેટ ટ્રેકિંગ (Empty Container / Plastic Crate Tracking)
+શાકભાજી માર્કેટમાં પ્લાસ્ટિકના કેરેટ (Crates) અથવા કોથળાઓની કિંમત ખૂબ મોટી હોય છે.
+
+શું મિસિંગ છે: દલાલ ખેડૂતને ખાલી કેરેટ આપે છે, ખેડૂત માલ ભરીને લાવે છે. વેપારી એ જ કેરેટ સાથે માલ ખરીદીને લઈ જાય છે. ઘણીવાર વેપારી ખાલી કેરેટ પાછા આપવાનું ભૂલી જાય છે.
+
+કેવી રીતે સુધારવું: ડેટાબેઝમાં crates_inventory નું ટેબલ હોવું જોઈએ. કયા વેપારી પાસે દલાલના કેટલા કેરેટ જમા છે અને કયા ખેડૂતને કેટલા ખાલી કેરેટ આપ્યા છે, તેનો હિસાબ રાખવો દલાલ માટે કરોડો રૂપિયા બચાવનારૂં ફીચર બનશે.
+
+૭. Phase 5 ના ગુજરાતી વોઇસ કમાન્ડમાં સુધારો
+તમે જે કમાન્ડ લખ્યા છે તે વ્યાકરણની દૃષ્ટિએ બહુ ચોખ્ખા છે (દા.ત. "Ahmedbhai Dhrol 50 katta dungri"). પણ માર્કેટમાં દલાલ તળપદી ભાષામાં બોલશે:
+
+"અહમદભાઈ ધ્રોલવાળા પચાસ કટ્ટા ડુંગળી"
+
+"યુસુફભાઈ જામનગર સો કિલો ટમેટા" ને બદલે બોલશે: "યુસુફભાઈ જામનગર પાંચ મણ ટમેટા" અથવા "પાંચ કેરેટ ટમેટા".
+
+સુઝાવ: તમારા AI Intent Parser માં ગુજરાતી મંડીના લોકલ શબ્દો જેવા કે: કટ્ટા, કોથળા, કેરેટ, જબલા, મણ, ધડો, ઝાડું (quality grade), માલ, ભાવ, ઉધાર વગેરેનો ડિક્શનરી સપોર્ટ પહેલેથી જ રાખવો પડશે.
+
+
+0-----------------------
+
+હા, આ કરી શકાય છે. તમે જે વિચારો છો એ basically WhatsApp based Farmer → Dalal SaaS pipeline છે. પણ તમારા personal WhatsApp number (9727615545) ને direct read કરીને message ખેંચી લેવું possible નથી (normal WhatsApp privacy/security ના કારણે). એ માટે તમારે official WhatsApp Business API flow રાખવો પડે.
+
+Architecture આ રીતે થશે:
+
+Farmer
+  |
+  | WhatsApp message
+  |
+  v
+Your WhatsApp Business Number
+  |
+  |
+Meta WhatsApp Cloud API
+  |
+  |
+Webhook
+  |
+  v
+Node.js Backend
+  |
+  |
+AI Parser
+  |
+  |
+MySQL Database
+  |
+  |
+Dalal SaaS Dashboard
+
+Example:
+
+ખેડૂત WhatsApp કરે:
+
+સલિમભાઈ, મારી પાસે 100 મણ મગફળી છે, ભાવ સારો મળે તો વેચવાની છે. ગામ હાપા.
+
+Webhook માં આવશે:
+
+{
+  "from": "919876xxxxx",
+  "message": "મારી પાસે 100 મણ મગફળી છે..."
+}
+
+તમારું Node backend AI થી કાઢશે:
+
+{
+  "farmer_name": "unknown",
+  "crop": "મગફળી",
+  "quantity": "100 મણ",
+  "village": "હાપા",
+  "status": "new_arrival"
+}
+
+Dashboard માં દેખાશે:
+
+New Maal Request
+
+Farmer:
+9876xxxxx
+
+Crop:
+મગફળી
+
+Qty:
+100 મણ
+
+Village:
+હાપા
+
+[Call] [Create Entry] [Find Buyer]
+
+પણ એક important વસ્તુ:
+
+જો તમારો હાલનો personal WhatsApp number છે:
+
+તેને WhatsApp Business Platform માં register કરશો તો એ number normal WhatsApp app માંથી remove કરવો પડે છે.
+
+એટલે હું suggest કરું:
+
+એક નવો SIM લો.
+
+Example:
+
+Dalal Business Number
+
++91 XXXXX XXXXX
+
+"તમારો માલ વેચવો છે?
+WhatsApp કરો"
+
+એ number ને connect કરો:
+
+Meta WhatsApp Cloud API
+અથવા provider:
+Interakt
+AiSensy
+WATI
+Gupshup
+
+તમારા SaaS માટે multi dalal architecture:
+
+Dalal A
+  |
+  WhatsApp Number A
+        |
+        |
+        v
+     SaaS
+
+
+Dalal B
+  |
+  WhatsApp Number B
+        |
+        |
+        v
+     SaaS
+
+Database:
+
+Farmers
+--------
+id
+name
+phone
+village
+
+
+WhatsAppMessages
+----------------
+id
+dalal_id
+farmer_phone
+message
+ai_status
+
+
+Arrivals
+---------
+id
+farmer_id
+crop
+qty
+rate
+status
+
+અને future માં તો વધારે powerful:
+
+ખેડૂત voice મોકલે:
+
+🎤
+
+"મારી પાસે 50 મણ કપાસ છે કાલે લાવું છું"
+
+AI speech-to-text:
+
+↓
+
+Crop: કપાસ
+Qty: 50 મણ
+Date: tomorrow
+
+auto entry.
+
+તમારા Dalal SaaS માટે આ feature ખરેખર main selling point બની શકે:
+
+"ખેડૂત WhatsApp કરે અને Entry automatic"
+
+કારણ APMC માં આજે પણ મોટાભાગે કામ WhatsApp + phone પર જ થાય છે.
+
+
+---------------
+
+હા, એકદમ કરી શકાય. Dalal પોતાના dashboard માંથી જ ખેડૂત સાથે WhatsApp chat કરી શકે. Flow આવો રહેશે:
+
+```text
+ખેડૂત WhatsApp
+       |
+       v
+Meta WhatsApp Cloud API
+       |
+       v
+Webhook
+       |
+       v
+તમારું SaaS Backend
+       |
+       v
+Dalal Dashboard Chat UI
+```
+
+Dashboard માં એવું દેખાશે:
+
+```text
+------------------------------------------------
+Chats
+
+🟢 રમેશભાઈ - હાપા ગામ
+"કાલે 50 મણ મગફળી લઈને આવું છું"
+
+🟢 ઇકબાલભાઈ - જામનગર
+"20 બોરી ઘઉં વેચવાના છે"
+
+------------------------------------------------
+
+
+Open Chat:
+
+રમેશભાઈ
+
+Farmer:
+કાલે 50 મણ મગફળી લાવું છું
+
+Dalal:
+બરાબર, કાલે સવારે 9 વાગે લઈ આવજો
+
+Farmer:
+સારું
+------------------------------------------------
+```
+
+Dalal dashboard માં reply લખશે:
+
+```text
+બરાબર ભાવ ₹6200 સુધી ચાલે છે
+```
+
+તમારું backend:
+
+```text
+React Dashboard
+       |
+       v
+Node API
+       |
+       v
+Meta Send Message API
+       |
+       v
+Farmer WhatsApp
+```
+
+ખેડૂતને normal WhatsApp માં message જશે.
+
+---
+
+આમાં બીજો મોટો ફાયદો:
+
+AI Assistant મૂકી શકો.
+
+Example:
+
+ખેડૂત લખે:
+
+> મારી પાસે 100 મણ કપાસ છે, કાલે મોકલીશ
+
+AI તરત side માં બતાવે:
+
+```
+AI Found:
+
+Crop: કપાસ
+Qty: 100 મણ
+Date: Tomorrow
+
+[Create Maal Entry]
+```
+
+Dalal એક click કરે:
+
+entry થઈ જાય.
+
+---
+
+બીજો feature:
+
+Quick replies:
+
+Button:
+
+```
+[આજનો ભાવ મોકલો]
+
+[Payment યાદ અપાવો]
+
+[માલ આવી ગયો]
+
+[Bill મોકલો]
+```
+
+Click:
+
+WhatsApp message જાય:
+
+```
+નમસ્તે રમેશભાઈ,
+તમારી મગફળી ₹6500 ભાવમાં વેચાઈ છે.
+Payment ₹65,000 બાકી છે.
+```
+
+---
+
+Technical side:
+
+તમારા stack માટે perfect:
+
+Frontend:
+
+```
+Next.js / React
+Socket.io
+Tailwind
+```
+
+Backend:
+
+```
+Node.js
+Express/NestJS
+Prisma
+MySQL
+```
+
+Messaging:
+
+```
+Meta WhatsApp Cloud API
+Webhook
+```
+
+Realtime chat:
+
+```
+Socket.io
+```
+
+Storage:
+
+```
+Conversation
+--------------
+id
+dalal_id
+farmer_id
+wa_phone
+
+
+Messages
+--------------
+conversation_id
+sender
+message
+timestamp
+meta_message_id
+```
+
+મારા પ્રમાણે આ જ તમારા SaaS નો સૌથી મોટો differentiator થશે.
+
+બાકી ERP તો ઘણા છે.
+
+પણ:
+
+**"WhatsApp thi chalti Dalal ni digital dukan"**
+
+એમાં chance વધારે છે.
+
+----------------------------
+Today
+5) WhatsApp Automation 🔥 Strong point
+
+Real dalal app open karva karta WhatsApp use karse.
+
+Tamara ma:
+
+WhatsAppAccount
+WhatsAppTemplate
+WhatsAppMessage
+
+Good.
+
+Pan missing:
+
+❌ Gujarati WhatsApp bot flow
+
+Example:
+
+Dalal bole:
+
+"Salim bhai na 30 katta dungri aavi gaya"
+
+AI automatically:
+
+Farmer: Salim
+Product: Dungri
+Qty: 30 katta
+
+create kare.
+
+Tamara VoiceCommand model che pan aa production level sudhi lai javanu baki lage che.
+
+Current score: 7/10
+
+Potential: 10/10
+--------------------
+You are a Senior SaaS Product Architect, Senior Full Stack Developer, Database Architect, UI/UX Designer, and Product Manager with 15+ years of experience building real-world B2B SaaS platforms.
+
+I have built an APMC / Vegetable Mandi Dalal Management SaaS platform.
+
+My goal:
+Convert this existing project into a production-ready 10/10 SaaS platform that real vegetable mandi dalals, farmers, and buyers can use daily.
+
+This product is for Indian APMC mandi businesses where dalals manage:
+
+* Farmers
+* Daily vegetable arrivals
+* Auctions / sales
+* Buyers
+* Commission
+* Labour expenses
+* Crate management
+* Payments
+* Udhar / baki amount
+* WhatsApp communication
+
+Do a complete review of my existing codebase, database schema, APIs, UI/UX, and business workflow.
+
+Think like a real mandi dalal who works from 5 AM morning with hundreds of entries.
+
+================================================
+PHASE 1: REAL DALAL WORKFLOW OPTIMIZATION
+=========================================
+
+Redesign the system around actual mandi workflow:
+
+Morning:
+Farmer brings vegetables.
+
+Flow:
+
+Farmer → Maal Entry → Auction/Sale → Buyer → Expense → Commission → Final Hisab → Payment → WhatsApp Receipt
+
+Implement:
+
+1. Ultra Fast Arrival Entry Screen
+
+Requirement:
+
+Dalal should create entry within 5 seconds.
+
+Fields:
+
+* Farmer
+* Product
+* Quantity
+* Unit
+
+  * KG
+  * Crate
+  * Bag
+  * Piece
+* Vehicle number
+* Quality
+* Photo upload
+* Expected price
+* Notes
+
+Features:
+
+* Recent farmers shortcut
+* Recent products shortcut
+* Gujarati search
+* Voice input support
+* No unnecessary clicks
+
+================================================
+PHASE 2: COMMISSION ENGINE
+==========================
+
+Build professional dalal commission system.
+
+Support:
+
+Fixed percentage commission
+
+Example:
+
+Sale Amount:
+₹50,000
+
+Commission:
+6%
+
+Labour:
+₹500
+
+Transport:
+₹1000
+
+Other Expense:
+₹200
+
+Final Farmer Amount:
+Auto calculate.
+
+Need:
+
+Commission rules:
+
+* Product wise commission
+* Farmer wise commission
+* Default commission
+* Special customer commission
+
+Add:
+
+CommissionRule table
+
+Fields:
+
+id
+dalalId
+productId
+farmerId
+commissionType
+percentage
+fixedAmount
+createdAt
+updatedAt
+
+================================================
+PHASE 3: HISAB / ACCOUNTING ENGINE
+==================================
+
+Build mandi style accounting.
+
+Need:
+
+Farmer Ledger
+
+Show:
+
+Total Maal
+Total Sale
+Commission Cut
+Expenses
+Advance Given
+Paid Amount
+Remaining Amount
+
+Buyer Ledger:
+
+Total Purchase
+Paid
+Pending
+Due Date
+
+Features:
+
+Daily closing report
+
+Today:
+
+Total Arrival
+Total Sale
+Total Commission Earned
+Pending Payments
+Cash Collection
+
+================================================
+PHASE 4: BILL + RECEIPT SYSTEM
+==============================
+
+Create professional billing system.
+
+Generate:
+
+Farmer Receipt
+
+Include:
+
+Farmer name
+Date
+Products
+Quantity
+Rate
+Sale amount
+Commission
+Expense
+Net payable
+
+Buyer Invoice:
+
+Buyer name
+Items
+GST optional
+Total
+
+Features:
+
+PDF generation
+Print support
+WhatsApp share
+Gujarati PDF support
+
+================================================
+PHASE 5: CRATE MANAGEMENT ADVANCE
+=================================
+
+Improve crate tracking.
+
+Real problem:
+
+Farmer says:
+"I gave 100 crates"
+
+Dalal says:
+"Only 80 returned"
+
+System:
+
+Track:
+
+Crates Given
+Crates Returned
+Balance Crates
+Damaged Crates
+
+Show:
+
+Farmer wise crate balance
+
+Auto reminder via WhatsApp.
+
+================================================
+PHASE 6: WHATSAPP AI ASSISTANT
+==============================
+
+Build WhatsApp first experience.
+
+Dalal should work without opening app.
+
+Examples:
+
+Gujarati voice:
+
+"Ramesh bhai na 50 katta tameta aavi gaya"
+
+AI detects:
+
+Farmer:
+Ramesh
+
+Product:
+Tomato
+
+Quantity:
+50
+
+Unit:
+Bag
+
+Create arrival automatically.
+
+Commands:
+
+"Aaj no hisab moklo"
+
+Return daily report.
+
+"Ramesh nu baki ketlu?"
+
+Return pending amount.
+
+Implement:
+
+Speech to text
+Gujarati NLP
+Intent detection
+Entity extraction
+
+================================================
+PHASE 7: OFFLINE FIRST MOBILE PWA
+=================================
+
+Mandi internet is unreliable.
+
+Create:
+
+Installable PWA
+
+Features:
+
+Offline data entry
+IndexedDB local storage
+Background sync
+Conflict resolution
+
+Flow:
+
+No internet:
+Save locally
+
+Internet returns:
+Auto sync
+
+================================================
+PHASE 8: GUJARATI FIRST UI REDESIGN
+===================================
+
+Target users are non technical.
+
+Make UI simple.
+
+Replace:
+
+Daily Arrival
+
+With:
+
+આજની આવક
+
+Payment Due
+
+With:
+
+બાકી રૂપિયા
+
+Buyer
+
+With:
+
+વેપારી
+
+Farmer
+
+With:
+
+ખેડૂત
+
+Rules:
+
+Large buttons
+Mobile first
+Less typing
+More icons
+Voice buttons
+One hand usage
+
+================================================
+PHASE 9: FARMER MOBILE DASHBOARD
+================================
+
+Farmer login:
+
+Features:
+
+My Maal
+My Sales
+My Payment
+Market Rate
+Payment History
+
+Gujarati UI.
+
+No complex dashboard.
+
+================================================
+PHASE 10: BUYER DASHBOARD
+=========================
+
+Buyer:
+
+View available stock
+
+Place demand:
+
+Example:
+
+Need:
+100 crate tomato
+
+System matches available farmers.
+
+Features:
+
+Orders
+Purchase history
+Payments
+
+================================================
+PHASE 11: MARKET INTELLIGENCE
+=============================
+
+Create AI powered mandi intelligence.
+
+Features:
+
+Daily market rates
+
+Price prediction
+
+Example:
+
+"Tomato price may increase next week"
+
+Use:
+
+Historical data
+Demand
+Supply
+
+================================================
+PHASE 12: SAAS PRODUCTION FOUNDATION
+====================================
+
+Make system enterprise ready.
+
+Implement:
+
+Multi tenant architecture
+
+Tenant isolation
+
+Subscription plans:
+
+FREE
+BASIC
+PREMIUM
+
+Need:
+
+Role permissions
+
+Audit logs
+
+Security
+
+Rate limiting
+
+API validation
+
+Error handling
+
+Background jobs
+
+Queue system
+
+Caching
+
+================================================
+PHASE 13: ANALYTICS DASHBOARD
+=============================
+
+Create dashboards.
+
+Dalal:
+
+Today Sale
+
+Monthly Income
+
+Top Farmers
+
+Top Buyers
+
+Pending Payments
+
+Profit Report
+
+Admin:
+
+Total Dalals
+
+Revenue
+
+Active Users
+
+Usage
+
+================================================
+PHASE 14: FINAL UI QUALITY
+==========================
+
+Design inspiration:
+
+Apple simplicity
+
+WhatsApp simplicity
+
+Modern SaaS dashboard
+
+Rules:
+
+No clutter
+
+Fast loading
+
+Mobile perfect
+
+Beautiful empty states
+
+Loading skeleton
+
+Professional charts
+
+Clean cards
+
+================================================
+TECHNICAL EXPECTATION
+=====================
+
+Backend:
+
+Node.js
+Express/NestJS
+Prisma
+MySQL/PostgreSQL
+
+Frontend:
+
+React / Next.js
+TailwindCSS
+
+Architecture:
+
+Clean architecture
+
+Repository pattern
+
+Service layer
+
+DTO validation
+
+Proper error handling
+
+Production folder structure
+
+Before coding:
+
+1. Review existing implementation
+
+2. Find missing business flows
+
+3. Improve database
+
+4. Improve APIs
+
+5. Improve UI
+
+6. Remove unnecessary complexity
+
+7. Make it ready for first 100 real mandi dalals
+
+Final goal:
+
+Create India's easiest APMC Dalal SaaS platform.
+
+A non technical 50 year old dalal should use it without training.
+
+Think deeply and implement like a world class SaaS company.
+
+------------------------------------------------------------
+09/07/2026
+1 Offline-First with Auto-Sync Engine
+Act as a Senior Principal Engineer and System Architect specialized in high-throughput offline-first SaaS applications. I am building "MandiFlow", a next-gen hyperlocal Mandi e-commerce & accounting platform.
+
+Context: 
+We have existing modules for Arrival, Sales, and Farmer Advances. The environment is highly unstable regarding internet connectivity (rural APMC yards).
+
+Task:
+Design and implement a bulletproof Offline-First Architecture using TypeScript, IndexedDB (via RxDB or Dexie.js), and WebSockets/REST for synchronization.
+
+Requirements:
+1. Database Sync Schema: Provide the client-side IndexedDB schema definitions that mirror our backend Postgres tables (`arrivals`, `sales`, `farmer_advances`). Include fields for `sync_status` (pending, synced, failed), `last_modified_at`, and `client_mutation_id`.
+2. Conflict Resolution Strategy: Define a strict "Last-Write-Wins" or "Deterministic Business-Rule-Based" conflict resolution strategy for concurrent updates (e.g., if a weight entry is modified offline on two devices).
+3. Synchronization Engine: Write a production-ready TypeScript service/class `OfflineSyncEngine` that:
+   - Continuously monitors network status (navigator.onLine + heartbeat).
+   - Queues offline operations in a sequential outbox.
+   - Batch-uploads pending records to the backend when online.
+   - Handles partial failures, exponential backoff, and idempotency keys to prevent duplicate entries (e.g., duplicate sales entries).
+4. Edge Cases to Handle: Interrupted network mid-sync, database locks, and handling massive local queues (1000+ un-synced entries).
+
+Provide production-grade, highly optimized TypeScript code with strict typing, proper error boundaries, and detailed architecture explanations.
+
+2. 🧮 Advanced Interest Calculator & Settlement Engine
+Act as a Senior Financial Software Architect with expertise in core banking engines and ledger systems. I need a robust, production-ready Settlement and Interest Calculation Engine for our "MandiFlow" SaaS platform.
+
+Business Logic Context:
+Mandi commission agents (Adatillas) give upfront money (`Farmer Advances`) to farmers. When farmers bring their crops (`Arrivals`) and sell them (`Sales`), the agent must settle the advance amount plus accrued interest against the total sales revenue before paying the net amount.
+
+Technical Requirements:
+1. Database Architecture: Design a schema for `farmer_advances` (amount, issue_date, interest_rate_pa, interest_calculation_type ['flat', 'compound_daily', 'compound_monthly']), `sales_settlements`, and `financial_ledger`.
+2. Calculation Engine: Write a bulletproof TypeScript service `MandiSettlementEngine` containing:
+   - `calculateAccruedInterest(advanceId: string, settlementDate: Date): Promise<InterestBreakdown>`
+   - `executeSettlement(farmerId: string, activeSalesIds: string[]): Promise<SettlementResult>`
+3. Financial Precision: Use Big.js or decimal.js to prevent floating-point errors. Every calculation must be exact to 4 decimal places and rounded to 2.
+4. Output: The settlement execution must be an atomic database transaction. If a sale covers multiple advances, it must clear the oldest advance first (FIFO) or prioritize interest clearing before principal amount.
+
+Provide clean, enterprise-ready TypeScript code using Prisma/TypeORM styled transactions, with explicit step-by-step edge case validations (e.g., settlement date prior to advance date, multiple partial settlements).
+
+
+3. 🔌 Bluetooth/USB Electronic Weighing Scale Integration
+Act as a Senior IoT and Frontend Engineer experienced with hardware integrations in web applications. I need a production-ready Web Serial API integration for "MandiFlow" to capture real-time data from Electronic Weighing Scales directly into our UI.
+
+Context:
+In Mandi yards, manual entry of weights leads to friction and human error. Most digital scales emit continuous weight data over RS232/USB serial ports using standard indicators (e.g., ASCII string like `ST,GS,+  0154.5kg\r\n`).
+
+Task:
+Build a React/TypeScript hook or service `useWeighingScale` that leverages the native Web Serial API.
+
+Requirements:
+1. Port Management: Handle connection, disconnection, auto-reconnect on port drop, and permission requesting.
+2. Data Parsing Stream: Implement a robust TransformStream or parser to read incoming continuous byte streams, extract the numeric weight value, filter out noise, validate stability (`ST` for stable vs `US` for unstable if supported by standard protocols), and handle different unit scales (kg, quintal, metric tons).
+3. Concurrency & Performance: Ensure reading operations don't block the main UI thread. Use Web Workers if necessary or micro-optimized asynchronous loops.
+4. UI State Machine: Expose states: `connected`, `disconnected`, `reading`, `stableWeight`, `error`.
+
+Provide clean, modular TypeScript code with mock stream generators for local testing without physical hardware.
+
+
+4. 🤖 Two-Way WhatsApp Interactive B2B Bot (Meta API)
+Act as a Senior Backend Integration Architect specializing in the Meta WhatsApp Business Cloud API. I am extending our "WhatsApp Connector" module in "MandiFlow" to support an interactive automated B2B bot.
+
+Objective:
+When a Farmer or Buyer sends a WhatsApp message like "Ledger" or clicks an interactive list button, our backend must fetch their real-time financial ledger, generate a secure PDF link, and reply via WhatsApp automatically.
+
+Technical Blueprint Required:
+1. Webhook Handler: Create an Express/NestJS TypeScript webhook controller that safely parses incoming Meta WhatsApp messages (text and interactive button replies), verifies payloads via X-Hub-Signature, and extracts the sender's phone number and intent.
+2. Intent Router: Implement a clean pattern (e.g., Command/Strategy Pattern) to route requests:
+   - Keyword "1" or "Ledger" -> Triggers Ledger PDF Generation.
+   - Keyword "2" or "Balance" -> Fetches Outstanding Balance.
+3. Interactive Payload Builder: Provide production-ready JSON payloads for sending Meta-compliant Template Messages containing interactive elements (Quick Reply buttons or List Messages for selecting specific financial years).
+4. Security & Rate Limiting: Ensure a user cannot flood the system with PDF requests. Implement a Redis-backed rate-limiter for incoming webhook requests per phone number.
+
+Provide highly professional, typed production code adhering to Meta API's strict formatting standards.
